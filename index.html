@@ -52,9 +52,9 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px 14px;margin:30px 0 26px}
 .card{position:relative;display:flex;flex-direction:column;gap:12px;padding:14px 10px 12px;background:linear-gradient(180deg,#2a1c11,#160f09);border:2px solid #7a6040;border-radius:8px;box-shadow:inset 0 0 0 2px #0a0705,inset 0 0 0 3px #3b2a17,0 8px 18px rgba(0,0,0,.55)}
 .card.best{border-color:var(--hl);background:linear-gradient(180deg,#5c2d10,#2c1507);box-shadow:inset 0 0 0 2px #0a0705,0 0 0 1px var(--hl),0 0 22px 3px rgba(255,120,20,.5)}
-.chead{background:#0b0806;border:1px solid #5a4529;text-align:center;font-weight:800;font-size:1.05rem;letter-spacing:.06em;color:var(--gold);padding:5px 8px;text-shadow:0 0 8px rgba(230,180,34,.35)}
+.chead{position:relative;display:flex;align-items:center;justify-content:center;min-height:34px;background:#0b0806;border:1px solid #5a4529;font-weight:800;font-size:1.05rem;letter-spacing:.06em;color:var(--gold);padding:5px 56px;text-shadow:0 0 8px rgba(230,180,34,.35)}
 .card.best .chead{color:#ff5a2a;border-color:#a8501c;text-shadow:0 0 8px rgba(255,90,42,.4)}
-.badge{position:absolute;top:-12px;left:12px;z-index:2;background:#1a0807;border:1px solid var(--red);color:var(--redhi);font-size:.74rem;font-weight:800;padding:1px 10px;letter-spacing:.03em}
+.badge{position:absolute;top:-12px;right:12px;z-index:2;background:#1a0807;border:1px solid var(--red);color:var(--redhi);font-size:.74rem;font-weight:800;padding:1px 10px;letter-spacing:.03em}
 .badge:empty{display:none}
 
 .res{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:#0f0a07;border:1px solid #3b2a17;box-shadow:inset 0 0 0 1px #000}
@@ -66,28 +66,40 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
 .pen{position:relative;margin-top:6px;padding:18px 10px 10px;background:linear-gradient(180deg,#4a1a14,#260d0a);border:2px solid #8a2e25;border-radius:6px;box-shadow:inset 0 0 0 2px #0a0705}
 .card.best .pen{border-color:var(--hl);background:linear-gradient(180deg,#6a2d12,#3a1809)}
 .ptab{position:absolute;top:-12px;right:10px;background:#2a0b09;border:1px solid #c9a39c;color:#f0d9d3;font-size:.74rem;font-weight:700;padding:1px 10px;letter-spacing:.03em}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px 6px;align-items:end}
-.pgrid label{font-size:.68rem;color:#d8b9b0;text-wrap:balance}
+.g{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","Apple Symbols","DejaVu Sans",sans-serif;font-weight:400}
+.atk{color:#ff6a3a}.def{color:#6fb4ff}.hp{color:#3fd36a}
 .pen input{border-color:#5a2a24;background:#14090a;font-size:.9rem;padding:5px 6px}
-.lvtag{border:1px solid var(--red);background:#1a0807;gap:0;color:inherit}
-.lvh{background:#7a1d17;color:#fff;font-size:.68rem;font-weight:800;text-align:center;padding:1px 4px;letter-spacing:.02em}
-.lvv{display:flex;align-items:center;justify-content:center;gap:1px;padding:2px 4px}
-.lvv i{font-style:normal;color:var(--redhi);font-weight:800;font-size:1.15rem}
-.lvv input{width:2.6em;border:0;background:transparent;box-shadow:none;padding:0;color:var(--redhi);font-size:1.15rem;font-weight:800;text-align:left;-moz-appearance:textfield;appearance:textfield}
-.lvv input::-webkit-outer-spin-button,.lvv input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.lvv input:focus{box-shadow:none}
+.lvb input,.chip input,.dvn input{border:0;background:transparent;box-shadow:none;padding:0;color:inherit;font-family:inherit;font-weight:800;-moz-appearance:textfield;appearance:textfield}
+.lvb input::-webkit-outer-spin-button,.lvb input::-webkit-inner-spin-button,.chip input::-webkit-outer-spin-button,.chip input::-webkit-inner-spin-button,.dvn input::-webkit-outer-spin-button,.dvn input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.lvb input:focus,.chip input:focus,.dvn input:focus{border:0;box-shadow:none;outline:1px solid var(--gold);outline-offset:1px}
+.lvb{position:absolute;left:5px;top:50%;transform:translateY(-50%);flex-direction:row;align-items:baseline;gap:0;padding:1px 6px;background:#2a0b09;border:1px solid var(--red);border-radius:3px;color:var(--redhi);font-size:.85rem;font-weight:800;letter-spacing:0;line-height:1.35;text-shadow:none}
+.lvb input{width:1.5em;text-align:center;font-size:1rem}
+.lvb i{font-style:normal;font-size:.66rem;margin-left:1px;color:#ffd0c4}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chip{flex-direction:row;align-items:center;gap:3px;min-width:0;padding:4px 6px;background:#14090a;border:1px solid #5a2a24;border-radius:4px;font-size:1rem;font-weight:800}
+.chip.hp{grid-column:1/-1;border-color:#2d6a43}
+.chip .g{font-size:1.1rem;line-height:1}
+.chip input{flex:1;min-width:0;width:100%;font-size:1rem}
+.dv{margin-top:10px}
+.dvl{display:flex;justify-content:space-between;gap:6px;font-size:.66rem;color:#d8b9b0;margin-bottom:3px;font-weight:600}
+.dvb{position:relative;display:grid;grid-template-columns:1fr 1fr;height:12px;background:#14090a;border:1px solid #5a2a24;border-radius:2px}
+.dvb::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--line)}
+.dvh{display:flex;justify-content:flex-end;overflow:hidden}
+.dvh.r{justify-content:flex-start}
+.dvh i{display:block;height:100%;width:0;background:#a08be8;transition:width .15s}
+.dvh.r i{background:#ff5a3a}
+.dvi{display:flex;justify-content:space-between;gap:8px;margin-top:5px}
+.dvn{flex-direction:row;align-items:center;gap:2px;font-size:.95rem;font-weight:800}
+.dvn.l{color:#b9a8f0}.dvn.r{color:#ff7a5a}
+.dvn input{width:2.8em;text-align:center;font-size:.95rem}
+.legend{margin:0 0 4px;font-size:.78rem;color:var(--mut)}
+.legend .g{font-size:1rem}
 
 /* 비교 패널 */
-.cmp{padding:20px 14px 12px}
-.band{margin:0 0 10px;background:#0b0806;border:1px solid #5a4529;color:var(--gold);font-size:1rem;font-weight:800;letter-spacing:.08em;text-align:center;padding:5px 8px}
-.sum{font-size:.92rem;margin:0 0 10px;line-height:1.7}
-.crow{margin:10px 0;padding:8px 10px;border-radius:4px;background:#0f0a07;border:1px solid #3b2a17}
-.crow.best{border-color:var(--hl);box-shadow:0 0 0 1px var(--hl),0 0 14px rgba(255,138,31,.4)}
-.cn{font-weight:700;margin-bottom:4px}
-.bar{display:grid;grid-template-columns:84px 1fr 66px;align-items:center;gap:8px;font-size:.85rem;margin:3px 0}
-.trk{height:12px;background:var(--grid);border:1px solid #000;border-radius:2px;overflow:hidden}
+.trk{height:10px;margin:2px 0 8px;background:var(--grid);border:1px solid #000;border-radius:2px;overflow:hidden}
+.trk:last-child{margin-bottom:0}
 .fil{height:100%}.fil.pk{background:var(--pk)}.fil.am{background:var(--am)}
-.bar b{text-align:right}
+.mn{font-style:normal;margin-left:6px;padding:0 5px;border:1px solid currentColor;border-radius:2px;font-size:.66rem;font-weight:800;letter-spacing:.02em}
 .note{margin-top:14px;color:var(--mut);font-size:.8rem}
 </style>
 </head>
@@ -117,8 +129,8 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
   <details id="ocr-dbg"><summary>인식 결과 자세히 보기</summary><div class="dbg" id="ocr-out"></div></details>
 </div>
 
+<p class="legend"><b style="color:var(--redhi)">Lv</b> 적 레벨 증가 · <span class="g atk">&#x1F5E1;&#xFE0E;</span> 적 공격 레벨 · <span class="g def">&#x1F6E1;&#xFE0E;</span> 적 방어 레벨 · <span class="g hp">&#x271A;</span> 적 최대 체력(%) · 막대는 왼쪽이 적이 받는 피해 감소, 오른쪽이 적이 가하는 피해 증가</p>
 <div class="cards" id="cards"></div>
-<div class="cmp frame"><span class="ctab">비교</span><h2 class="band">제약끼리 비교</h2><div id="cmp"></div></div>
 
 <p class="note">적 레벨 증가는 적의 공격·방어 레벨을 같이 올리고, 추가 공격/방어 레벨은 각각 적 공격/방어 레벨만 더 올립니다. 필요 데미지 = (1+체력 증가) × 기존 레벨 보정 ÷ 새 레벨 보정 ÷ (1−받는 피해량 감소)이고, 내가 받는 피해는 적 공격 레벨(적 레벨 증가 + 추가 공격 레벨)로 바뀐 보정과 적이 가하는 피해량 증가를 반영합니다. 레벨 보정은 버림2자리(차이 ÷ (|차이|+25))이며 다른 보정(저항, 치명타 등)과 기본/최종 위력 증가는 반영하지 않았습니다. 카드 수치는 직접 수정할 수 있습니다.</p>
 </main>
@@ -161,24 +173,27 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     normal:[c('제약 1'),c('제약 2'),c('제약 3')],
     hard:[c('제약 1'),c('제약 2'),c('제약 3'),c('제약 4')]
   };
-  var FIELDS=[['L','적 레벨 증가'],['Ak','적 공격 레벨 +'],['Df','적 방어 레벨 +'],['hp','적 체력 증가 +(%)'],['tk','받는 피해량 감소 −(%)'],['dm','적 가하는 피해량 +(%)']];
   var tab='normal',box=document.getElementById('cards');
 
   function g(id){return Math.round(+document.getElementById(id).value||0);}
   function f(v){return (v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';}
 
+  var G={atk:'\u{1F5E1}\uFE0E',def:'\u{1F6E1}\uFE0E',hp:'\u271A'};
   function build(){
     box.innerHTML='';
     S[tab].forEach(function(cd,i){
       var d=document.createElement('div');d.className='card';
-      function inp(F){return '<input type="number" step="any" data-i="'+i+'" data-f="'+F[0]+'" value="'+cd[F[0]]+'">';}
+      function inp(f){return '<input type="number" step="any" data-i="'+i+'" data-f="'+f+'" value="'+cd[f]+'">';}
+      function chip(k,t,pre,f,suf){return '<label class="chip '+k+'" title="'+t+'"><span class="g" aria-hidden="true">'+G[k]+'</span>'+(pre?'<span>'+pre+'</span>':'')+inp(f)+(suf?'<span>'+suf+'</span>':'')+'</label>';}
       d.innerHTML='<span class="badge" id="bd'+i+'"></span>'+
-        '<div class="chead">'+cd.n+'</div>'+
+        '<div class="chead"><label class="lvb" title="적 레벨 증가"><span>+</span>'+inp('L')+'<i>Lv</i></label>'+cd.n+'</div>'+
         '<div class="res" id="res'+i+'"></div>'+
-        '<div class="pen"><span class="ptab">추가되는 고난</span><div class="pgrid">'+
-          '<label class="lvtag"><span class="lvh">'+FIELDS[0][1]+'</span><span class="lvv"><i>+</i>'+inp(FIELDS[0])+'</span></label>'+
-          FIELDS.slice(1).map(function(F){return '<label>'+F[1]+inp(F)+'</label>';}).join('')+
-        '</div></div>';
+        '<div class="pen"><span class="ptab">추가되는 고난</span>'+
+          '<div class="chips">'+chip('atk','적 공격 레벨 추가','+','Ak','')+chip('def','적 방어 레벨 추가','+','Df','')+chip('hp','적 최대 체력 증가','','hp','%')+'</div>'+
+          '<div class="dv"><div class="dvl"><span>적이 받는 피해 −</span><span>적이 가하는 피해 +</span></div>'+
+            '<div class="dvb"><div class="dvh"><i id="dl'+i+'"></i></div><div class="dvh r"><i id="dr'+i+'"></i></div></div>'+
+            '<div class="dvi"><label class="dvn l" title="적이 받는 피해량 감소"><span>−</span>'+inp('tk')+'<span>%</span></label><label class="dvn r" title="적이 가하는 피해량 증가"><span>+</span>'+inp('dm')+'<span>%</span></label></div>'+
+          '</div></div>';
       box.appendChild(d);
     });
     compute();
@@ -189,20 +204,20 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     var rs=S[tab].map(function(cd){
       var r=calcOne(cd,A,Ed,Eo,Md);r.n=cd.n;return r;
     });
-    rs.forEach(function(r,i){
-      document.getElementById('res'+i).innerHTML='<div class="rr"><span>필요 데미지</span><b class="pk">'+f(r.deal)+'</b></div><div class="rr"><span>받는 피해</span><b class="am">'+f(r.take)+'</b></div>';
-    });
     var bd=0,bt=0;
     rs.forEach(function(r,i){if(r.deal<rs[bd].deal)bd=i;if(r.take<rs[bt].take)bt=i;});
-    rs.forEach(function(r,i){var b=document.getElementById('bd'+i);b.textContent=i===bd?'딜 손실 최소':'';b.closest('.card').classList.toggle('best',i===bd);});
     var mx=1;rs.forEach(function(r){mx=Math.max(mx,r.deal,r.take);});
-    function bar(l,v,cl){return '<div class="bar"><span>'+l+'</span><div class="trk"><div class="fil '+cl+'" style="width:'+Math.max(1,Math.min(100,Math.max(v,0)/mx*100))+'%"></div></div><b class="'+cl+'">'+f(v)+'</b></div>';}
-    function esc(s){return String(s).replace(/[&<>]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[x];});}
-    var h='<p class="sum">딜 손실이 가장 작은 카드: <span class="pk">'+esc(rs[bd].n)+' ('+f(rs[bd].deal)+')</span><br>받는 피해 증가가 가장 작은 카드: <span class="am">'+esc(rs[bt].n)+' ('+f(rs[bt].take)+')</span></p>';
+    function w(v){return Math.max(1,Math.min(100,Math.max(v,0)/mx*100));}
+    function meter(l,v,cl,min){return '<div class="rr"><span>'+l+(min?'<em class="mn '+cl+'">최소</em>':'')+'</span><b class="'+cl+'">'+f(v)+'</b></div><div class="trk"><div class="fil '+cl+'" style="width:'+w(v)+'%"></div></div>';}
     rs.forEach(function(r,i){
-      h+='<div class="crow'+(i===bd?' best':'')+'"><div class="cn">'+esc(r.n)+(i===bd?' · 딜 손실 최소':'')+(i===bt?' · 받는 피해 최소':'')+'</div>'+bar('필요 데미지',r.deal,'pk')+bar('받는 피해',r.take,'am')+'</div>';
+      document.getElementById('res'+i).innerHTML=meter('필요 데미지',r.deal,'pk',r.deal<=rs[bd].deal+.05)+meter('받는 피해',r.take,'am',r.take<=rs[bt].take+.05);
+      var b=document.getElementById('bd'+i);b.textContent=i===bd?'딜 손실 최소':'';b.closest('.card').classList.toggle('best',i===bd);
     });
-    document.getElementById('cmp').innerHTML=h;
+    var dmx=30;S[tab].forEach(function(cd){dmx=Math.max(dmx,Math.abs(cd.tk),Math.abs(cd.dm));});
+    S[tab].forEach(function(cd,i){
+      document.getElementById('dl'+i).style.width=Math.min(100,Math.max(cd.tk,0)/dmx*100)+'%';
+      document.getElementById('dr'+i).style.width=Math.min(100,Math.max(cd.dm,0)/dmx*100)+'%';
+    });
   }
 
   box.addEventListener('input',function(e){
