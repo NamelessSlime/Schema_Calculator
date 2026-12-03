@@ -14,7 +14,7 @@ body{margin:0;color:var(--fg);font-family:"Pretendard","Noto Sans KR",system-ui,
     repeating-linear-gradient(90deg,transparent 0 158px,rgba(70,50,30,.55) 158px 160px),
     repeating-linear-gradient(0deg,transparent 0 118px,rgba(70,50,30,.55) 118px 120px),
     #080605}
-main{max-width:980px;margin:0 auto;padding:20px 16px 36px}
+main{max-width:980px;margin:0 auto;padding:20px 26px 36px}
 h1{font-size:1.4rem;margin:0 0 2px;letter-spacing:.06em;font-weight:800;text-shadow:0 2px 0 #000,0 0 14px rgba(230,180,34,.25)}
 h1::before{content:"";display:inline-block;width:8px;height:1em;background:var(--gold);margin-right:10px;vertical-align:-.14em;clip-path:polygon(0 0,100% 12%,100% 88%,0 100%)}
 h2{font-size:1rem;margin:0 0 8px}
@@ -27,9 +27,13 @@ p.sub{margin:0;color:var(--mut);font-size:.9rem}
 
 .tabs{display:flex;gap:10px;margin-bottom:26px}
 .tabs button{flex:1;max-width:180px;padding:10px 12px;border:2px solid rgba(203,185,148,.55);border-radius:4px;background:linear-gradient(180deg,#14100c,#050403);color:var(--fg);font-size:1rem;font-weight:800;letter-spacing:.1em;cursor:pointer;box-shadow:inset 0 0 0 2px #000}
-.tabs button.on{border-color:var(--gold);color:var(--gold);background:linear-gradient(180deg,#2c200f,#0d0903);box-shadow:inset 0 0 0 2px #000,0 0 14px rgba(230,180,34,.35)}
+.tabs button.on{border-color:var(--gold);color:var(--gold);background:linear-gradient(180deg,#2c200f,#0d0903);box-shadow:inset 0 0 0 2px #000,0 0 7px rgba(230,180,34,.35)}
 
-.ctrl{display:flex;flex-wrap:wrap;gap:12px;padding:20px 14px 14px;margin-bottom:26px}
+.tabs button small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.04em;line-height:1.2;margin-bottom:1px;color:var(--mut)}
+.tabs button small.hd{color:var(--redhi)}
+.tabs.fl{gap:6px}
+.tabs.fl button{padding:7px 4px}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;padding:20px 14px 14px;margin-bottom:26px;overflow-x:clip}
 label{display:flex;flex-direction:column;font-size:.74rem;color:var(--mut);gap:3px;font-weight:600}
 input{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--bd);border-radius:3px;background:#0a0705;color:var(--fg);font-size:.95rem;box-shadow:inset 0 1px 3px rgba(0,0,0,.8)}
 input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
@@ -51,9 +55,9 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
 /* 카드 */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px 14px;margin:30px 0 26px}
 .card{position:relative;display:flex;flex-direction:column;gap:12px;padding:14px 10px 12px;background:linear-gradient(180deg,#2a1c11,#160f09);border:2px solid #7a6040;border-radius:8px;box-shadow:inset 0 0 0 2px #0a0705,inset 0 0 0 3px #3b2a17,0 8px 18px rgba(0,0,0,.55)}
-.card.best{border-color:var(--hl);background:linear-gradient(180deg,#5c2d10,#2c1507);box-shadow:inset 0 0 0 2px #0a0705,0 0 0 1px var(--hl),0 0 22px 3px rgba(255,120,20,.5)}
-.chead{position:relative;display:flex;align-items:center;justify-content:center;min-height:34px;background:#0b0806;border:1px solid #5a4529;font-weight:800;font-size:1.05rem;letter-spacing:.06em;color:var(--gold);padding:5px 56px;text-shadow:0 0 8px rgba(230,180,34,.35)}
-.card.best .chead{color:#ff5a2a;border-color:#a8501c;text-shadow:0 0 8px rgba(255,90,42,.4)}
+.card.best{border-color:var(--hl);background:linear-gradient(180deg,#5c2d10,#2c1507);box-shadow:inset 0 0 0 2px #0a0705,0 0 0 1px var(--hl),0 0 11px 1.5px rgba(255,120,20,.5)}
+.chead{position:static;display:flex;align-items:center;justify-content:center;min-height:34px;background:#0b0806;border:1px solid #5a4529;font-weight:800;font-size:1.05rem;letter-spacing:.06em;color:var(--gold);padding:5px 14px;text-shadow:0 0 4px rgba(230,180,34,.35)}
+.card.best .chead{color:#ff5a2a;border-color:#a8501c;text-shadow:0 0 4px rgba(255,90,42,.4)}
 .badge{position:absolute;top:-12px;right:12px;z-index:2;background:#1a0807;border:1px solid var(--red);color:var(--redhi);font-size:.74rem;font-weight:800;padding:1px 10px;letter-spacing:.03em}
 .badge:empty{display:none}
 
@@ -72,7 +76,7 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
 .lvb input,.chip input,.dvn input{border:0;background:transparent;box-shadow:none;padding:0;color:inherit;font-family:inherit;font-weight:800;-moz-appearance:textfield;appearance:textfield}
 .lvb input::-webkit-outer-spin-button,.lvb input::-webkit-inner-spin-button,.chip input::-webkit-outer-spin-button,.chip input::-webkit-inner-spin-button,.dvn input::-webkit-outer-spin-button,.dvn input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .lvb input:focus,.chip input:focus,.dvn input:focus{border:0;box-shadow:none;outline:1px solid var(--gold);outline-offset:1px}
-.lvb{position:absolute;left:5px;top:50%;transform:translateY(-50%);flex-direction:row;align-items:baseline;gap:0;padding:1px 6px;background:#2a0b09;border:1px solid var(--red);border-radius:3px;color:var(--redhi);font-size:.85rem;font-weight:800;letter-spacing:0;line-height:1.35;text-shadow:none}
+.lvb{position:absolute;z-index:3;left:-2px;top:-2px;transform:translate(-50%,-50%);flex-direction:row;align-items:baseline;gap:0;padding:1px 6px;background:#2a0b09;border:1px solid var(--red);border-radius:3px;color:var(--redhi);font-size:.85rem;font-weight:800;letter-spacing:0;line-height:1.35;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.6)}
 .lvb input{width:1.5em;text-align:center;font-size:1rem}
 .lvb i{font-style:normal;font-size:.66rem;margin-left:1px;color:#ffd0c4}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -101,39 +105,163 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
 .fil{height:100%}.fil.pk{background:var(--pk)}.fil.am{background:var(--am)}
 .mn{font-style:normal;margin-left:6px;padding:0 5px;border:1px solid currentColor;border-radius:2px;font-size:.66rem;font-weight:800;letter-spacing:.02em}
 .note{margin-top:14px;color:var(--mut);font-size:.8rem}
+[hidden]{display:none!important}
+.pick{margin-top:2px;padding:7px 10px;border:2px solid rgba(203,185,148,.55);border-radius:4px;background:linear-gradient(180deg,#14100c,#050403);color:var(--fg);font-size:.9rem;font-weight:800;letter-spacing:.08em;cursor:pointer;box-shadow:inset 0 0 0 2px #000}
+.pick.on{border-color:var(--gold);color:var(--gold);background:linear-gradient(180deg,#2c200f,#0d0903)}
+.tabs{align-items:flex-start}
+.tw{flex:1;min-width:0;max-width:180px}
+.tabs.fl .tw{max-width:none}
+.tw>button{width:100%;max-width:none}
+.ti{margin-top:7px}
+.ti:empty{display:none}
+.tn{margin-bottom:5px;font-size:.68rem;font-weight:700;line-height:1.3;color:var(--fg);text-align:center}
+.tnl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{display:flex;align-items:center;gap:5px;margin:3px 0}
+.tb .trk{flex:1;height:4px;margin:0;border-radius:2px}
+.tb b{min-width:3.7em;text-align:right;font-size:.66rem;font-variant-numeric:tabular-nums}
+.tbx{margin-top:6px;padding:5px 6px 4px;background:#0f0a07;border:1px solid #5a4529;border-radius:4px;box-shadow:inset 0 0 0 1px #000}
+.ti .tbx:first-child{margin-top:0}
+.tbx.sum{border-color:var(--gold)}
+.tbx.sum .tn1{color:var(--gold)}
+.tn1{margin-bottom:3px;font-size:.68rem;font-weight:700;line-height:1.3;color:var(--fg);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv{margin-top:10px;padding:8px;background:#0a0705;border:1px solid #3b2a17;border-radius:4px}
+.pvh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.78rem;font-weight:700;color:var(--fg)}
+.pvh small{font-weight:500;color:var(--mut);margin-left:6px}
+.pvh button{padding:3px 10px;border:1px solid rgba(203,185,148,.55);border-radius:3px;background:#14100c;color:var(--fg);font-size:.72rem;font-weight:700;cursor:pointer}
+.pvimg{display:block;width:100%;max-height:340px;object-fit:contain;background:#000;border:1px solid #4a3820;border-radius:3px;cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.92);cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid #7a6040;box-shadow:0 0 30px rgba(0,0,0,.8)}
+.lb .lbx{position:absolute;top:10px;right:14px;color:var(--fg);font-size:.8rem;font-weight:700;background:#0c0806;border:1px solid var(--line);padding:3px 12px}
+.ti:empty{display:none}
+/* 최소 스펙 데이터: 인격 카드(이미지·이름·레벨)와 구멍 에고 카드(환상해석) */
+.spec{flex:1 0 100%;display:flex;justify-content:center;margin:-20px -14px -14px;padding:24px 14px 14px;overflow:clip;border-radius:6px} /* 패널 안쪽 가장자리까지만 보이게 잘라서, 구멍 에고가 칸 밖으로 나가면 안 보인다(라벨은 바깥이라 안 잘림) */
+.spg{width:100%;padding:35.5px 0 68.5px}
+/* 인격 카드 더미: 캐릭터마다 트럼프 카드처럼 쌓고, 좌우로 드래그하면 한 장씩 뒤로 넘기고, 아래로 드래그하면 구멍 에고가 내려온다 */
+.stks{display:flex;flex-wrap:wrap;justify-content:center;gap:175.8px 187.5px}
+.stk{display:flex;flex-direction:column;align-items:center;gap:6px}
+.deck{position:relative;width:199.5px;height:285px;margin:6px 26px 4px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.pc{position:absolute;inset:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s,filter .25s}
+.pc.drag{transition:none;cursor:grabbing}
+/* 인격 등급별 프레임 색: 1성 #C6893F, 2성 #9B111E, 3성 금색 그라데이션(#FFEC94→#956d13, +5% 하이라이트) */
+.pc{--pcc:#C6893F;--pch:#E3B77A}
+.pc[data-star="2"]{--pcc:#9B111E;--pch:#C4545E}
+.pc[data-star="3"]{--pcc:#CAAC54;--pch:#FFEC94}
+.pc{box-sizing:border-box;padding:5px;background:linear-gradient(180deg,#261a10,#17100a);border:1.5px solid var(--pcc);border-radius:8px}
+.pc::before{content:"";position:absolute;z-index:2;inset:14px;border:1px solid var(--pcc);border-radius:2px;pointer-events:none}
+.pc::after{content:"";position:absolute;z-index:2;inset:4px;border:6px solid var(--pcc);border-radius:5px;box-shadow:0 0 0 1px #0a0705,inset 0 0 0 1px var(--pch);pointer-events:none}
+.pc[data-star="3"]::after{border-color:transparent;box-shadow:none;background:linear-gradient(135deg,#FFEC94,#956d13) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.pc[data-star="3"]::before{background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,0) 60%)}
+.pc img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;border-radius:4px}
+.pc.empty{display:flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:.66rem;line-height:1.5;text-align:center;color:var(--mut);padding:0 12px}
+/* 구멍 에고: 이미지 폭 231px(기존 210px의 +10%)를 파란 프레임(안쪽 여백 5px + 테두리 2px)으로 둘러싸고, 인격 카드 더미 가운데에 맞춘다 */
+.ego{position:absolute;z-index:30;left:50%;top:-26px;width:337.5px;height:337.5px;margin-left:-168.75px;transform:translateY(-190%);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.65))}
+.ego .egd{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#12335c,#07131f 75%)}
+.ego .egd>img,.ego .egd>.egph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.ego .egw{position:absolute;z-index:2;left:-52.5px;top:-52.5px;width:442.5px;height:442.5px;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 6px rgba(40,120,255,.7))}
+@media(max-width:560px){.ego{zoom:.72}}
+.ego.on{transform:translateY(0);opacity:1;pointer-events:auto}
+.ego img{display:block;pointer-events:none;-webkit-user-drag:none}
+.ego .egph{box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 12px;border:1px dashed #8a2e25;border-radius:10px;background:linear-gradient(180deg,#3a1511,#1c0a08);font-size:.66rem;line-height:1.5;text-align:center;color:var(--mut)}
+.ego .egv{position:absolute;z-index:3;right:57px;bottom:45px;display:flex;align-items:baseline;gap:7px;padding:3px 12px;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000,0 2px 8px rgba(0,0,0,.9)}
+.ego .egv i{font-style:normal;font-size:.78rem;color:var(--fg)}
+.ego .egv b{font-size:1.88rem;font-weight:900;letter-spacing:.08em;line-height:1.2;color:var(--gold)}
+.stkcap{position:absolute;z-index:20;right:22px;bottom:22px;max-width:calc(100% - 44px);box-sizing:border-box;padding:2px 10px;text-align:right;white-space:nowrap;font-size:.92rem;font-weight:800;letter-spacing:.04em;color:var(--fg);text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000,0 2px 8px rgba(0,0,0,.9);pointer-events:none}
+.stkcap .stklv{display:block;margin-bottom:1px;font-size:1.15rem;font-weight:700;letter-spacing:.06em;color:var(--gold)}
+.stkcap em{font-style:normal;margin-left:6px;font-size:.79rem;font-weight:600;color:var(--mut)}
+.hb{display:flex;align-items:center;gap:6px;margin-top:7px}
+.ti .hb:first-child{margin-top:0}
+/* 이름표: 하단 카드 프레임과 같은 이중 테두리 작은 사각형 */
+.hbn{flex:0 0 38%;min-width:0;box-sizing:border-box;padding:2px 5px;text-align:center;background:#0b0806;border:1px solid var(--tc,#7a6040);box-shadow:inset 0 0 0 2px #0a0705,inset 0 0 0 3px var(--tc2,#3b2a17);color:var(--tt,var(--gold));font-size:.66rem;font-weight:800;line-height:1.3;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 막대: 하단 카드의 .trk(테두리 포함 12px)보다 25% 얇은 9px(7px+테두리) */
+.hbar{flex:1 1 30px;min-width:24px;height:7px;background:var(--grid);border:1px solid #000;border-radius:2px;overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--pk);transition:width .2s}
+.hbv{flex:0 0 auto;min-width:3.5em;text-align:right;font-size:.68rem;color:var(--pk);font-weight:800;font-variant-numeric:tabular-nums}
+.hb.best{--tc:#a8501c;--tc2:#5c2d10;--tt:#ff5a2a}
+.hb.best2{--tc:#8a6d1c;--tc2:#4a3a12;--tt:var(--gold)}
+.hb.sum{--tc:#7a6a50;--tc2:#3b2a17;--tt:var(--fg)}
+.cum{margin:-12px 0 22px}
+.cum .hb{margin-top:0}
+.cum .hbn{flex:0 0 auto;min-width:3.4em}
+.hbar.seg{display:flex}
+.hbar.seg i{flex:none;border-right:1px solid #000}
+.hbar.seg i:nth-child(odd){background:#ff6b9a}
+.hbar.seg i:nth-child(even){background:#ff9bb9}
+.hbar.seg i:last-child{border-right:0}
+@media(max-width:620px){.hbn{flex:0 0 auto;max-width:52%;min-width:2.6em}.hbar{flex:1 1 16px;min-width:16px}.hbv{min-width:3.2em;font-size:.62rem}}
+@media(max-width:620px){.tb{flex-direction:column;align-items:stretch;gap:1px}.tb b{text-align:center;min-width:0}}
+.selpane .ctab{top:-10px;right:10px;font-size:.66rem;padding:0 9px}
+.srow{padding:4px 0;border-top:1px solid #3b2a17}
+.srow:first-child{border-top:0;padding-top:0}
+.sname{font-weight:800;font-size:.85rem;color:var(--gold);letter-spacing:.03em;margin-bottom:1px}
+.sname small{margin-left:6px;font-size:.62rem;color:var(--redhi)}
+.sbar{display:grid;grid-template-columns:4.6em 1fr 4em;align-items:center;gap:6px;margin:2px 0;font-size:.68rem;color:var(--mut)}
+.sbar .strk{height:4px;margin:0;border-radius:2px}
+.sbar b{text-align:right;font-size:.78rem;font-variant-numeric:tabular-nums}
+.toptabs{display:flex;gap:4px;margin:0 0 20px;border-bottom:2px solid var(--bd)}
+.toptabs button{padding:11px 20px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;color:var(--mut);font-size:1rem;font-weight:800;letter-spacing:.06em;cursor:pointer}
+.toptabs button.on{color:var(--gold);border-bottom-color:var(--gold);text-shadow:0 0 5px rgba(230,180,34,.35)}
+.card.best2{border-color:var(--gold);background:linear-gradient(180deg,#4a3a12,#241b08);box-shadow:inset 0 0 0 2px #0a0705,0 0 0 1px var(--gold),0 0 9px 1px rgba(230,180,34,.4)}
+.card.best2 .chead{color:var(--gold);border-color:#8a6d1c;text-shadow:0 0 4px rgba(230,180,34,.35)}
+.card.best2 .pen{border-color:var(--gold);background:linear-gradient(180deg,#4d3c10,#2b2008)}
+.badge.b2{border-color:var(--gold);color:var(--gold);background:#1a1305}
+.ctrl{align-items:center;justify-content:center;gap:10px;padding:14px 10px 8px;margin-bottom:14px}
+.lvp{position:relative;flex:0 1 150px;min-width:110px;text-align:center;padding:6px 8px 5px;border:1px solid #6a5232;border-radius:3px;background:#120c08}
+.lvp.foe{border-color:#7e3224;background:#160a07}
+.lvside{position:absolute;top:-9px;left:8px;padding:0 6px;background:#0c0806;border:1px solid var(--line);color:var(--fg);font-size:.62rem;font-weight:700;line-height:1.4}
+.lvbig{display:flex;align-items:baseline;justify-content:center;gap:5px;line-height:1}
+.lvbig i{font-style:normal;font-size:.75rem;color:#c79a64}
+.lvp.foe .lvbig i{color:#d98a70}
+.lvbig input{width:3ch;padding:0;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;box-shadow:none;text-align:center;font-family:"GyeonggiTitleB","Pretendard","Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;font-weight:400;font-size:1.85rem;line-height:1;color:#f6e8cd;-moz-appearance:textfield;appearance:textfield}
+.lvp.foe .lvbig input{color:#ffe0d4}
+.lvbig input:focus,.lvsub input:focus{border-bottom-color:var(--gold);box-shadow:none}
+.lvsub{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:3px}
+.lvsub label{width:auto;flex-direction:row;align-items:center;gap:3px;font-size:.85rem}
+.lvsub .g{font-size:.9rem}
+.lvsub .sw{color:#ff7a4a}.lvsub .sh{color:#6fb7ff}
+.lvsub input{width:3ch;padding:0 1px;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;box-shadow:none;text-align:center;font-family:"GyeonggiTitleB","Pretendard","Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;font-size:.85rem;font-weight:400;color:var(--fg);-moz-appearance:textfield;appearance:textfield}
+.lvbig input::-webkit-inner-spin-button,.lvbig input::-webkit-outer-spin-button,.lvsub input::-webkit-inner-spin-button,.lvsub input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* 경기천년제목 Bold 글리프를 보통(400) 굵기로 등록: font-weight가 normal이어도 Bold 서체가 그대로 쓰이고, 추가로 더 굵어지지 않는다. */
+@font-face{font-family:"GyeonggiTitleB";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2410-3@1.0/Title_Bold.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
 </style>
 </head>
 <body>
 <main>
+<div class="toptabs" id="toptabs">
+  <button data-p="pre" class="on">제약 계산기</button>
+  <button data-p="main">노멀 구멍런</button>
+  <button data-p="hard">하드 쌍구멍</button>
+</div>
+<section id="pane-compare">
 <h1>거울던전 제약 비교</h1>
-<p class="sub">제약 카드별로 내 딜 손실(필요 데미지 증가)과 받는 피해 증가를 비교합니다.</p>
+<p class="sub">제약 카드별로 내 딜 손실(필요 피해량 증가)과 받는 피해 증가를 비교합니다.</p>
 <div class="hz"></div>
 
-<div class="tabs" id="tabs">
-  <button data-t="normal" class="on">노멀</button>
-  <button data-t="hard">하드</button>
-</div>
-
-<div class="ctrl frame"><span class="ctab">전투 레벨</span>
-  <label>내 공격 레벨<input id="a" type="number" value="65"></label>
-  <label>적 방어 레벨<input id="ed" type="number" value="65"></label>
-  <label>적 공격 레벨<input id="eo" type="number" value="65"></label>
-  <label>내 방어 레벨<input id="md" type="number" value="65"></label>
+<div class="ctrl frame"><span class="ctab">최소 스펙 데이터</span>
+  <!-- 계산용 숨김 값: 아군 공격/방어 레벨(a, md)은 수감자 인격 카드의 레벨에서 채워지고, 적 레벨(eo, ed)은 화면에 표시하지 않고 계산에만 쓴다. -->
+  <div hidden><input id="a" type="number" value="65"><input id="md" type="number" value="65"><input id="eo" type="number" value="65"><input id="ed" type="number" value="65"></div>
+  <div class="spec" id="spec" hidden></div>
 </div>
 
 <div class="ocr frame"><span class="ctab">스샷 인식</span>
   <h2>📸 고난 선택 스샷으로 자동 입력</h2>
-  <p>고난 선택 화면 스샷을 고르거나 Ctrl+V로 붙여넣으세요. <b>지금 선택된 탭(노멀/하드)</b>의 카드에 입력됩니다. 인식이 틀릴 수 있으니 입력된 값은 확인해 주세요.</p>
+  <p>고난 선택 화면 스샷을 고르거나 Ctrl+V로 붙여넣으세요. <b>지금 선택된 탭</b>의 카드에 입력됩니다. 인식이 틀릴 수 있으니 입력된 값은 확인해 주세요.</p>
   <input type="file" id="ss-upload" accept="image/*">
   <div id="ocr-status"></div>
+  <div class="pv" id="pv" hidden><div class="pvh"><span id="pvt"></span><button type="button" id="pvx">지우기</button></div><img class="pvimg" id="pvimg" alt="올린 스샷 미리보기" title="누르면 크게 보기"></div>
   <details id="ocr-dbg"><summary>인식 결과 자세히 보기</summary><div class="dbg" id="ocr-out"></div></details>
 </div>
+
+<div class="tabs" id="tabs"></div>
+<div class="cum" id="cum" hidden></div>
 
 <p class="legend"><b style="color:var(--redhi)">Lv</b> 적 레벨 증가 · <span class="g atk">&#x1F5E1;&#xFE0E;</span> 적 공격 레벨 · <span class="g def">&#x1F6E1;&#xFE0E;</span> 적 방어 레벨 · <span class="g hp">&#x271A;</span> 적 최대 체력(%) · 막대는 왼쪽이 적이 받는 피해 감소, 오른쪽이 적이 가하는 피해 증가</p>
 <div class="cards" id="cards"></div>
 
-<p class="note">적 레벨 증가는 적의 공격·방어 레벨을 같이 올리고, 추가 공격/방어 레벨은 각각 적 공격/방어 레벨만 더 올립니다. 필요 데미지 = (1+체력 증가) × 기존 레벨 보정 ÷ 새 레벨 보정 ÷ (1−받는 피해량 감소)이고, 내가 받는 피해는 적 공격 레벨(적 레벨 증가 + 추가 공격 레벨)로 바뀐 보정과 적이 가하는 피해량 증가를 반영합니다. 레벨 보정은 버림2자리(차이 ÷ (|차이|+25))이며 다른 보정(저항, 치명타 등)과 기본/최종 위력 증가는 반영하지 않았습니다. 카드 수치는 직접 수정할 수 있습니다.</p>
+<p class="note">적 레벨 증가는 적의 공격·방어 레벨을 같이 올리고, 추가 공격/방어 레벨은 각각 적 공격/방어 레벨만 더 올립니다. 필요 피해량 증가 = (1+체력 증가) × 기존 레벨 보정 ÷ 새 레벨 보정 ÷ (1−받는 피해량 감소)이고, 내가 받는 피해는 적 공격 레벨(적 레벨 증가 + 추가 공격 레벨)로 바뀐 보정과 적이 가하는 피해량 증가를 반영합니다. 레벨 보정은 버림2자리(차이 ÷ (|차이|+25))이며 다른 보정(저항, 치명타 등)과 기본/최종 위력 증가는 반영하지 않았습니다. 카드 수치는 직접 수정할 수 있습니다.</p>
+</section>
+
 </main>
+<div class="lb" id="lb" hidden><span class="lbx">닫기 ✕ (Esc)</span><img id="lbimg" alt="스샷 크게 보기"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
@@ -159,34 +287,182 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     if(!m)return 0;
     var v=fixNum(m[2]);return /[\-−–—ー]/.test(m[1])?-v:v;
   }
+  // % 값 보정: "10%"의 % 기호가 숫자(9, 0, 6…)로 읽혀 109, 100, 1096 처럼 붙는 경우를 바로잡는다.
+  // 게임의 % 수치는 2.5 단위이고 PCT_MAX 이하라고 보고, 말이 안 되는 값은 끝자리를 떼거나 소수점을 되살려 본다.
+  var PCT_MAX=50;
+  function okPct(v){return v>0&&v<=PCT_MAX&&(v*2)%5===0;}
+  function fixPct(v){
+    var a=Math.abs(v),sg=v<0?-1:1;
+    if(!a||okPct(a))return v;
+    var s=String(Math.round(a)),c=[];
+    if(s.length>1)c.push(Number(s.slice(0,-1)));
+    if(s.length>2)c.push(Number(s.slice(0,-2)));
+    c.push(a/10);
+    for(var i=0;i<c.length;i++)if(okPct(c[i]))return sg*c[i];
+    return v;
+  }
   function parseBody(raw){
     var t=String(raw).replace(/\s+/g,'');
     var tk=grab(t,'받는피해량감소');
     if(!tk)tk=0-grabSigned(t,'받는피해량');   // "받는 피해량 -25%" → 받는 피해량 감소 25
-    return {Ak:grab(t,'공격레벨'),Df:grab(t,'방어레벨'),hp:grab(t,'최대체력'),tk:tk,dm:grabSigned(t,'가하는피해량')};
+    return {Ak:grab(t,'공격레벨'),Df:grab(t,'방어레벨'),hp:fixPct(grab(t,'최대체력')),tk:fixPct(tk),dm:fixPct(grabSigned(t,'가하는피해량'))};
+  }
+  // 숫자·% 전용 2차 인식 결과로 교차 검증: 본문에서 찾은 라벨 순서와 "숫자%" 개수가 같을 때만 값을 덮어쓴다.
+  function pctOrder(raw){
+    var t=String(raw).replace(/\s+/g,''),a=[];
+    [['hp','최대체력'],['tk','받는피해량'],['dm','가하는피해량']].forEach(function(e){var i=t.indexOf(e[1]);if(i>=0)a.push([i,e[0]]);});
+    a.sort(function(x,y){return x[0]-y[0];});
+    return a.map(function(x){return x[1];});
+  }
+  function pctTokens(raw){
+    var m=String(raw).replace(/\s+/g,'').match(/[+\-−]?\d+(?:\.\d+)?%/g)||[];
+    return m.map(function(s){return parseFloat(s.replace('−','-'));});
+  }
+  function applyPct(p,bodyRaw,digitRaw){
+    var keys=pctOrder(bodyRaw),vals=pctTokens(digitRaw);
+    if(!keys.length||keys.length!==vals.length)return p;
+    keys.forEach(function(k,i){
+      var dv=Math.abs(vals[i]);
+      if(!okPct(dv))return;
+      if(p[k])p[k]=(p[k]<0?-1:1)*dv;
+      else if(k==='hp')p.hp=dv;
+    });
+    return p;
   }
   function parseBadge(raw){var m=String(raw).match(/\d+/);return m?parseInt(m[0],10):0;}
+  // 제약 이름: 줄바꿈·잡기호를 정리하고, 한글/영문/숫자가 2글자 이상일 때만 이름으로 인정한다.
+  function parseName(raw){
+    var s=String(raw).replace(/[|_\[\]{}<>~`^\\]/g,' ').replace(/\s+/g,' ').trim();
+    s=s.replace(/^[^0-9A-Za-z가-힣]+/,'').replace(/[^0-9A-Za-z가-힣!?)]+$/,'');
+    // 한 글자짜리 로마 숫자 기호(Ⅰ~Ⅹ)는 알파벳으로 풀어 준다.
+    var RM={'Ⅰ':'I','Ⅱ':'II','Ⅲ':'III','Ⅳ':'IV','Ⅴ':'V','Ⅵ':'VI','Ⅶ':'VII','Ⅷ':'VIII','Ⅸ':'IX','Ⅹ':'X'};
+    s=s.replace(/[Ⅰ-Ⅹ]/g,function(ch){return RM[ch]||ch;});
+    // 끝의 로마 숫자(I, II, III, IV…)는 l·1·| 등으로 잘못 읽히므로 보정하고 앞에 공백을 둔다.
+    s=s.replace(/([가-힣])\s*([IlVXi1|!]{1,4})$/,function(m,a,r){
+      var q=r.replace(/[li1|!]/g,'I');
+      return /^(I{1,3}|IV|VI{0,3}|IX|X)$/.test(q)?a+' '+q:m;
+    });
+    if((s.match(/[0-9A-Za-z가-힣]/g)||[]).length<2)return '';
+    return s.slice(0,24);
+  }
+  // 이름을 "마지막 한글까지(base)"와 "그 뒤에 읽힌 잡글자(tail, 로마 숫자가 깨진 것)"로 나눈다.
+  function splitName(raw){
+    var s=String(raw).replace(/\s+/g,' ').trim();
+    var m=s.match(/^(.*[가-힣])([^가-힣]*)$/);
+    if(!m)return {base:parseName(s),tail:''};
+    return {base:parseName(m[1]),tail:m[2].trim()};
+  }
   /*PURE-END*/
 
-  function c(n){return {n:n,L:0,Ak:0,Df:0,hp:0,tk:0,dm:0};}
-  var S={
-    normal:[c('제약 1'),c('제약 2'),c('제약 3')],
-    hard:[c('제약 1'),c('제약 2'),c('제약 3'),c('제약 4')]
-  };
-  var tab='normal',box=document.getElementById('cards');
+  function c(n){return {n:n,L:0,Ak:0,Df:0,hp:0,tk:0,dm:0,sel:false,selT:0};}
+  function mk(n){var a=[];for(var i=1;i<=n;i++)a.push(c('제약 '+i));return a;}
+  function isHard(k){return k==='hard'||/^h\d$/.test(k);}
+  // 선택은 스샷의 주황 테두리 감지로만 정해진다(노멀 1개, 하드 2개).
+  var selSeq=0;
+  // 카드의 선택 표시(테두리·버튼)를 갱신한다.
+  function renderSel(){
+    var arr=S[tab],kids=box.children;
+    arr.forEach(function(cd,i){
+      var on=!!cd.sel,el=kids[i];
+      if(!el)return;
+      el.classList.toggle('sel',on);
+      var pb=el.querySelector('.pick');
+      if(pb){pb.textContent=on?'\u2714 선택됨':'선택';pb.classList.toggle('on',on);}
+    });
+  }
+  // 선택한 제약들을 하나로 합친다(하드 층은 2개). 레벨·체력·피해량 수치를 모두 더한다.
+  function mergeCards(cards){
+    var m={n:cards.map(function(x){return x.n;}).join(' + '),L:0,Ak:0,Df:0,hp:0,tk:0,dm:0};
+    cards.forEach(function(cd){['L','Ak','Df','hp','tk','dm'].forEach(function(k){m[k]+=cd[k]||0;});});
+    return m;
+  }
+  // 층 블럭 아래의 "체력바" 표기: 스샷을 인식해 아래 카드가 하이라이트되면(딜 손실 최소 = 주황, 하드는 2위 = 노란)
+  // 그 카드의 제약 이름표와 필요 피해량 증가 막대·수치를 그 층 아래에 보여 준다. 하이라이트가 없으면 아무것도 보이지 않는다.
+  function renderTabInfo(){
+    if(!curTop||!TABDEFS||!innerTabs)return;
+    var A=g('a'),Ed=g('ed'),Eo=g('eo'),Md=g('md'),items=[],items_cards=[],mxs=1;
+    TABDEFS[curTop].forEach(function(d){
+      var arr=S[d[0]]||[],rs=[],bd=-1,b2=-1;
+      arr.forEach(function(cd,i){
+        rs[i]=calcOne(cd,A,Ed,Eo,Md);
+        if(!(cd.L||cd.Ak||cd.Df||cd.hp||cd.tk||cd.dm))return;   // 수치가 들어간 카드만 비교
+        if(bd<0||rs[i].deal<rs[bd].deal)bd=i;
+      });
+      if(isHard(d[0]))arr.forEach(function(cd,i){
+        if(i===bd||!(cd.L||cd.Ak||cd.Df||cd.hp||cd.tk||cd.dm))return;
+        if(b2<0||rs[i].deal<rs[b2].deal)b2=i;
+      });
+      var boxes=[];
+      if(bd>=0)boxes.push({n:arr[bd].n,v:rs[bd].deal,cl:'best'});
+      if(b2>=0)boxes.push({n:arr[b2].n,v:rs[b2].deal,cl:'best2'});
+      items_cards.push({k:d[0],label:d[1],cards:[bd>=0?arr[bd]:null,b2>=0?arr[b2]:null].filter(Boolean)});
+      boxes.forEach(function(x){mxs=Math.max(mxs,Math.abs(x.v));});
+      items.push({k:d[0],boxes:boxes});
+    });
+    function bw(v){return Math.max(2,Math.min(100,Math.abs(v)/mxs*100));}
+    items.forEach(function(it){
+      var el=innerTabs.querySelector('.ti[data-k="'+it.k+'"]');
+      if(!el)return;
+      el.innerHTML=it.boxes.map(function(x){
+        return '<div class="hb '+x.cl+'"><div class="hbn" title="'+esc(x.n)+'">'+esc(x.n)+'</div>'+
+          '<div class="hbar" title="필요 피해량 증가"><i style="width:'+bw(x.v)+'%"></i></div><b class="hbv">'+f(x.v)+'</b></div>';
+      }).join('');
+    });
+    // 모든 층 누적 합산: 층을 지날 때마다 하이라이트된 카드를 계속 더해 한 줄의 바가 길어지게 한다.
+    var cum=document.getElementById('cum'),run=[],prev=0,segs=[],total=0;
+    items_cards.forEach(function(it){
+      if(!it.cards.length)return;
+      run=run.concat(it.cards);
+      var t=calcOne(mergeCards(run),A,Ed,Eo,Md).deal;
+      segs.push({label:it.label,add:Math.max(0,t-prev),t:t});
+      prev=t;total=t;
+    });
+    if(!segs.length){cum.hidden=true;cum.innerHTML='';return;}
+    var scale=Math.max(50,total*1.1);
+    cum.innerHTML='<div class="hb sum"><div class="hbn" title="모든 층 합산">합산</div><div class="hbar seg" title="모든 층 합산 필요 피해량 증가">'+
+      segs.map(function(sg){return '<i title="'+esc(sg.label)+' 까지 '+f(sg.t)+'" style="width:'+(sg.add/scale*100)+'%"></i>';}).join('')+
+      '</div><b class="hbv">'+f(total)+'</b></div>';
+    cum.hidden=false;
+  }
+  // 노멀 구멍런: 5층런이라 제약은 1~4층까지만 고른다(노멀, 제약 3장씩)
+  var S={f1:mk(3),f2:mk(3),f3:mk(3),f4:mk(3)};
+  var tab='f1',box=document.getElementById('cards');
+  // 올린 스샷 미리보기: 탭(층)마다 따로 보관하고, 그 탭으로 돌아오면 다시 보여 준다.
+  var PV={};
+  function pvLabel(){
+    var d=(typeof TABDEFS!=='undefined'&&TABDEFS&&TABDEFS[curTop]||[]).filter(function(x){return x[0]===tab;})[0];
+    return d?d[1]+(d[2]?' ('+d[2]+')':''):'';
+  }
+  function showPv(){
+    if(typeof curTop==='undefined'||!curTop)return;
+    var box2=document.getElementById('pv'),im=document.getElementById('pvimg'),d=PV[curTop+':'+tab];
+    if(!d){box2.hidden=true;im.removeAttribute('src');return;}
+    im.src=d.url;
+    document.getElementById('pvt').innerHTML='🖼 '+esc(pvLabel())+' 스샷<small>'+d.w+'×'+d.h+' · 누르면 크게 보기</small>';
+    box2.hidden=false;
+  }
+  // 메모리를 아끼려고 가로 1280px 이하 JPEG로 줄여서 보관한다.
+  function makeThumb(img){
+    var sc=Math.min(1,1280/img.width),cv=document.createElement('canvas');
+    cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    return {url:cv.toDataURL('image/jpeg',0.88),w:img.width,h:img.height};
+  }
 
   function g(id){return Math.round(+document.getElementById(id).value||0);}
   function f(v){return (v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';}
 
+  function esc(s){return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});}
   var G={atk:'\u{1F5E1}\uFE0E',def:'\u{1F6E1}\uFE0E',hp:'\u271A'};
   function build(){
+    showPv();
     box.innerHTML='';
     S[tab].forEach(function(cd,i){
       var d=document.createElement('div');d.className='card';
       function inp(f){return '<input type="number" step="any" data-i="'+i+'" data-f="'+f+'" value="'+cd[f]+'">';}
       function chip(k,t,pre,f,suf){return '<label class="chip '+k+'" title="'+t+'"><span class="g" aria-hidden="true">'+G[k]+'</span>'+(pre?'<span>'+pre+'</span>':'')+inp(f)+(suf?'<span>'+suf+'</span>':'')+'</label>';}
       d.innerHTML='<span class="badge" id="bd'+i+'"></span>'+
-        '<div class="chead"><label class="lvb" title="적 레벨 증가"><span>+</span>'+inp('L')+'<i>Lv</i></label>'+cd.n+'</div>'+
+        '<div class="chead"><label class="lvb" title="적 레벨 증가"><span>+</span>'+inp('L')+'<i>Lv</i></label>'+esc(cd.n)+'</div>'+
         '<div class="res" id="res'+i+'"></div>'+
         '<div class="pen"><span class="ptab">추가되는 고난</span>'+
           '<div class="chips">'+chip('atk','적 공격 레벨 추가','+','Ak','')+chip('def','적 방어 레벨 추가','+','Df','')+chip('hp','적 최대 체력 증가','','hp','%')+'</div>'+
@@ -204,20 +480,34 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     var rs=S[tab].map(function(cd){
       var r=calcOne(cd,A,Ed,Eo,Md);r.n=cd.n;return r;
     });
-    var bd=0,bt=0;
-    rs.forEach(function(r,i){if(r.deal<rs[bd].deal)bd=i;if(r.take<rs[bt].take)bt=i;});
+    // 수치가 대입된(스샷 인식 또는 직접 입력) 카드만 비교·강조한다. 모든 카드가 비어 있으면 강조하지 않는다.
+    var filled=S[tab].map(function(cd){return !!(cd.L||cd.Ak||cd.Df||cd.hp||cd.tk||cd.dm);});
+    var bd=-1,bt=-1;
+    rs.forEach(function(r,i){
+      if(!filled[i])return;
+      if(bd<0||r.deal<rs[bd].deal)bd=i;
+      if(bt<0||r.take<rs[bt].take)bt=i;
+    });
+    // 하드 탭은 제약을 2개 고르므로, 딜 손실이 두 번째로 작은 카드(b2)도 따로 강조한다.
+    var b2=-1;
+    if(isHard(tab)&&rs.length>1)rs.forEach(function(r,i){if(filled[i]&&i!==bd&&(b2<0||r.deal<rs[b2].deal))b2=i;});
     var mx=1;rs.forEach(function(r){mx=Math.max(mx,r.deal,r.take);});
     function w(v){return Math.max(1,Math.min(100,Math.max(v,0)/mx*100));}
     function meter(l,v,cl,min){return '<div class="rr"><span>'+l+(min?'<em class="mn '+cl+'">최소</em>':'')+'</span><b class="'+cl+'">'+f(v)+'</b></div><div class="trk"><div class="fil '+cl+'" style="width:'+w(v)+'%"></div></div>';}
     rs.forEach(function(r,i){
-      document.getElementById('res'+i).innerHTML=meter('필요 데미지',r.deal,'pk',r.deal<=rs[bd].deal+.05)+meter('받는 피해',r.take,'am',r.take<=rs[bt].take+.05);
-      var b=document.getElementById('bd'+i);b.textContent=i===bd?'딜 손실 최소':'';b.closest('.card').classList.toggle('best',i===bd);
+      document.getElementById('res'+i).innerHTML=meter('필요 피해량 증가',r.deal,'pk',bd>=0&&filled[i]&&r.deal<=rs[bd].deal+.05)+meter('받는 피해',r.take,'am',bt>=0&&filled[i]&&r.take<=rs[bt].take+.05);
+      var b=document.getElementById('bd'+i),cdEl=b.closest('.card');
+      b.textContent=i===bd?'딜 손실 최소':i===b2?'딜 손실 2위':'';
+      b.className='badge'+(i===b2?' b2':'');
+      cdEl.classList.toggle('best',i===bd);cdEl.classList.toggle('best2',i===b2);
     });
+    renderSel();
     var dmx=30;S[tab].forEach(function(cd){dmx=Math.max(dmx,Math.abs(cd.tk),Math.abs(cd.dm));});
     S[tab].forEach(function(cd,i){
       document.getElementById('dl'+i).style.width=Math.min(100,Math.max(cd.tk,0)/dmx*100)+'%';
       document.getElementById('dr'+i).style.width=Math.min(100,Math.max(cd.dm,0)/dmx*100)+'%';
     });
+    renderTabInfo();
   }
 
   box.addEventListener('input',function(e){
@@ -229,7 +519,7 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
   document.getElementById('tabs').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
     tab=b.dataset.t;
-    [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});
+    [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
     build();
   });
   build();
@@ -240,6 +530,7 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
   var REF_H=1017,REF_CX=960,CARD_W=370,CARD_GAP=26.7;
   var BADGE={x1:24,x2:74,y1:636,y2:672};   // "적 레벨 증가" 배지의 +숫자 (카드 왼쪽 기준 x)
   var BODY ={x1:20,x2:350,y1:688,y2:770};  // 추가되는 고난 설명 본문
+  var NAME ={x1:160,x2:368,y1:640,y2:676};  // 제약 이름 (머리글 줄, 왼쪽 아이콘(카드 왼쪽 기준 ~150)을 피해 그 오른쪽부터)
 
   function cardLefts(n){
     var start=957-(n*CARD_W+(n-1)*CARD_GAP)/2,a=[];
@@ -264,7 +555,7 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
   }
 
   // 잘라서 확대 → 흑백 → 이진화(밝은 글씨를 검정, 배경을 흰색) → 흰 여백 추가
-  function prep(img,sx,sy,sw,sh,scale,pad){
+  function prep(img,sx,sy,sw,sh,scale,pad,keepGray){
     sx=Math.max(0,Math.round(sx));sy=Math.max(0,Math.round(sy));
     sw=Math.max(1,Math.min(Math.round(sw),img.width-sx));sh=Math.max(1,Math.min(Math.round(sh),img.height-sy));
     var iw=Math.round(sw*scale),ih=Math.round(sh*scale);
@@ -275,10 +566,60 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     ctx.drawImage(img,sx,sy,sw,sh,pad,pad,iw,ih);
     var id=ctx.getImageData(pad,pad,iw,ih),d=id.data,n=iw*ih,gr=new Uint8Array(n),hist=new Array(256).fill(0),i;
     for(i=0;i<n;i++){var v=Math.round(0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2]);gr[i]=v;hist[v]++;}
-    var t=otsu(hist,n);
-    for(i=0;i<n;i++){var o=gr[i]>t?0:255;d[i*4]=d[i*4+1]=d[i*4+2]=o;d[i*4+3]=255;}
+    var t=keepGray?0:otsu(hist,n);
+    for(i=0;i<n;i++){var o=keepGray?255-gr[i]:(gr[i]>t?0:255);d[i*4]=d[i*4+1]=d[i*4+2]=o;d[i*4+3]=255;}
     ctx.putImageData(id,pad,pad);
     return cv;
+  }
+
+  // 선택된 카드는 게임에서 주황색 테두리(발광)가 둘러지므로, 카드 좌·우 가장자리에서 주황 픽셀 비율을 잰다.
+  function orangeScore(ctx,W,H,x0,x1,y0,y1){
+    x0=Math.max(0,Math.round(x0));x1=Math.min(W,Math.round(x1));y0=Math.max(0,Math.round(y0));y1=Math.min(H,Math.round(y1));
+    var w=x1-x0,h=y1-y0;if(w<1||h<1)return 0;
+    var d=ctx.getImageData(x0,y0,w,h).data,hit=0,tot=0;
+    for(var y=0;y<h;y+=2)for(var x=0;x<w;x++){
+      var i=(y*w+x)*4,r=d[i],g=d[i+1],b=d[i+2];tot++;
+      if(r>200&&g>80&&g<190&&b<90&&r-g>50)hit++;
+    }
+    return tot?hit/tot:0;
+  }
+  function detectSel(img,lefts,s,X){
+    var W=img.width,H=img.height,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    var ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+    return lefts.map(function(L0){
+      var a=orangeScore(ctx,W,H,X(L0-8),X(L0+6),230*s,780*s);
+      var b=orangeScore(ctx,W,H,X(L0+CARD_W-6),X(L0+CARD_W+8),230*s,780*s);
+      return Math.max(a,b);
+    });
+  }
+  // 이름 이미지(흑백)의 세로 먹선 분포: 글자 덩어리(run)들의 가로 범위와 글자 높이를 구한다.
+  function inkSegs(cv){
+    var ctx=cv.getContext('2d',{willReadFrequently:true}),w=cv.width,h=cv.height,d=ctx.getImageData(0,0,w,h).data;
+    var col=new Array(w).fill(0),top=h,bot=-1,x,y;
+    for(y=0;y<h;y++)for(x=0;x<w;x++)if(d[(y*w+x)*4]<128){col[x]++;if(y<top)top=y;if(y>bot)bot=y;}
+    var runs=[],s=-1;
+    for(x=0;x<=w;x++){var on=x<w&&col[x]>1;if(on&&s<0)s=x;if(!on&&s>=0){runs.push([s,x-1]);s=-1;}}
+    return {th:bot-top+1,top:top,bot:bot,runs:runs};
+  }
+  // 이름 끝의 로마 숫자: Tesseract가 I를 | / l 로 읽어 개수가 틀리므로, 얇은 막대만 있으면 막대 개수로 세고
+  // V·X가 섞인 경우에만 IVX 전용 인식으로 읽는다. 꼬리에 글자가 읽혔을 때(allowOcr)만 후자를 쓴다.
+  async function readNumeral(cv,allowOcr,wk){
+    var sg=inkSegs(cv),th=sg.th,runs=sg.runs;
+    if(!runs.length||th<10)return '';
+    var gmin=th*0.22,i=runs.length-1;
+    while(i>0&&runs[i][0]-runs[i-1][1]-1<gmin)i--;
+    if(i===0)return '';                       // 단어 구분 없이 한 덩어리면 숫자 없음
+    var comps=runs.slice(i),x0=comps[0][0],x1=comps[comps.length-1][1];
+    if(x1-x0+1>th*3.2)return '';
+    var thin=comps.every(function(r){return r[1]-r[0]+1<th*0.4;});
+    if(thin&&comps.length<=3)return new Array(comps.length+1).join('I');
+    if(!allowOcr)return '';
+    var pad=20,cw=x1-x0+13,ch=sg.bot-sg.top+9;
+    var c2=document.createElement('canvas');c2.width=cw+pad*2;c2.height=ch+pad*2;
+    var q=c2.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,c2.width,c2.height);
+    q.drawImage(cv,x0-6,sg.top-4,cw,ch,pad,pad,cw,ch);
+    var r=await wk.rm.recognize(c2),t=r.data.text.replace(/[^IVX]/g,'');
+    return /^(I{1,3}|IV|VI{0,3}|IX|X)$/.test(t)?t:'';
   }
 
   async function getWorkers(){
@@ -287,7 +628,13 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
       var num=await Tesseract.createWorker('eng');
       await body.setParameters({tessedit_pageseg_mode:'6'});
       await num.setParameters({tessedit_char_whitelist:'+0123456789',tessedit_pageseg_mode:'7'});
-      W={body:body,num:num};
+      var pct=await Tesseract.createWorker('eng');
+      await pct.setParameters({tessedit_char_whitelist:'+-.%0123456789',tessedit_pageseg_mode:'6'});
+      var nm=await Tesseract.createWorker('kor+eng');
+      await nm.setParameters({tessedit_pageseg_mode:'7'});
+      var rm=await Tesseract.createWorker('eng');
+      await rm.setParameters({tessedit_char_whitelist:'IVX',tessedit_pageseg_mode:'7'});
+      W={body:body,num:num,pct:pct,nm:nm,rm:rm};
     }
     return W;
   }
@@ -315,6 +662,7 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
 
   function warn(r){
     var w=[];
+    if(!r.n)w.push('이름 미인식(기존 이름 유지)');
     if(!r.L)w.push('적 레벨 증가 미인식');
     if(r.L>10||r.Ak>15||r.Df>15||r.hp>100||Math.abs(r.tk)>100||Math.abs(r.dm)>100)w.push('수치가 너무 큼');
     if(!r.Ak&&!r.Df&&!r.hp&&!r.tk&&!r.dm)w.push('본문 미인식');
@@ -329,6 +677,9 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     try{
       say('⏳ 이미지 여는 중...');
       var img=await loadImage(file);
+      var useTop=curTop;
+      try{PV[useTop+':'+useTab]=makeThumb(img);}catch(e0){}
+      showPv();
       say('⏳ 인식 엔진 준비 중... (처음엔 한국어 데이터를 받느라 몇 초 걸려요)');
       var wk=await getWorkers();
       var w=img.width,h=img.height,s=h/REF_H,k=Math.max(1,1920/w);
@@ -340,31 +691,44 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
         var L0=lefts[i];
         var bc=prep(img,X(L0+BADGE.x1),BADGE.y1*s,(BADGE.x2-BADGE.x1)*s,(BADGE.y2-BADGE.y1)*s,4*k,24);
         var tc=prep(img,X(L0+BODY.x1),BODY.y1*s,(BODY.x2-BODY.x1)*s,(BODY.y2-BODY.y1)*s,2*k,16);
-        var rb=await wk.num.recognize(bc),rt=await wk.body.recognize(tc);
-        var p=parseBody(rt.data.text);p.L=parseBadge(rb.data.text);
+        var gc=prep(img,X(L0+BODY.x1),BODY.y1*s,(BODY.x2-BODY.x1)*s,(BODY.y2-BODY.y1)*s,3*k,16,true);
+        var nc=prep(img,X(L0+NAME.x1),NAME.y1*s,(NAME.x2-NAME.x1)*s,(NAME.y2-NAME.y1)*s,3*k,16);
+        var rb=await wk.num.recognize(bc),rt=await wk.body.recognize(tc),rg=await wk.pct.recognize(gc),rn=await wk.nm.recognize(nc);
+        var p=applyPct(parseBody(rt.data.text),rt.data.text,rg.data.text);p.L=parseBadge(rb.data.text);
+        var sp=splitName(rn.data.text),numer='';
+        if(sp.base)numer=await readNumeral(nc,!!sp.tail,wk);
+        p.n=sp.base?sp.base+(numer?' '+numer:''):'';
         results.push(p);
         var dv=document.createElement('div');dv.className='dbgc';
         var ttl=document.createElement('div');ttl.textContent='카드 '+(i+1);
         var pre=document.createElement('pre');
-        pre.textContent='배지: '+JSON.stringify(rb.data.text.trim())+'\n본문: '+JSON.stringify(rt.data.text.trim());
-        dv.appendChild(ttl);dv.appendChild(bc);dv.appendChild(tc);dv.appendChild(pre);outEl.appendChild(dv);
+        pre.textContent='이름: '+JSON.stringify(rn.data.text.trim())+' → '+JSON.stringify(p.n)+'\n배지: '+JSON.stringify(rb.data.text.trim())+'\n본문: '+JSON.stringify(rt.data.text.trim())+'\n숫자·%: '+JSON.stringify(rg.data.text.trim());
+        dv.appendChild(ttl);dv.appendChild(nc);dv.appendChild(bc);dv.appendChild(tc);dv.appendChild(gc);dv.appendChild(pre);outEl.appendChild(dv);
       }
       // 계산기 카드에 반영
       results.forEach(function(r,i){
-        var cd=S[useTab][i];cd.L=r.L;cd.Ak=r.Ak;cd.Df=r.Df;cd.hp=r.hp;cd.tk=r.tk;cd.dm=r.dm;
+        var cd=S[useTab][i];if(r.n)cd.n=r.n;cd.L=r.L;cd.Ak=r.Ak;cd.Df=r.Df;cd.hp=r.hp;cd.tk=r.tk;cd.dm=r.dm;cd.sel=false;
       });
       build();
+      compute();
       var lines=results.map(function(r,i){
         var w2=warn(r);
-        return '카드 '+(i+1)+': 적 레벨 +'+r.L+', 공격 +'+r.Ak+', 방어 +'+r.Df+', 체력 +'+r.hp+'%'+(r.tk?', 받는 피해 '+(r.tk>0?'−':'+')+Math.abs(r.tk)+'%':'')+(r.dm?', 가하는 피해 '+(r.dm>0?'+':'−')+Math.abs(r.dm)+'%':'')+(w2.length?'  ⚠ '+w2.join(', '):'');
+        return '카드 '+(i+1)+(r.n?' ['+r.n+']':'')+': 적 레벨 +'+r.L+', 공격 +'+r.Ak+', 방어 +'+r.Df+', 체력 +'+r.hp+'%'+(r.tk?', 받는 피해 '+(r.tk>0?'−':'+')+Math.abs(r.tk)+'%':'')+(r.dm?', 가하는 피해 '+(r.dm>0?'+':'−')+Math.abs(r.dm)+'%':'')+(w2.length?'  ⚠ '+w2.join(', '):'');
       });
-      say('✅ '+(useTab==='hard'?'하드':'노멀')+' 탭에 입력했어요. 값이 맞는지 확인해 주세요.\n'+lines.join('\n'));
+      var tdef=TABDEFS[curTop].filter(function(d){return d[0]===useTab;})[0];
+      say('✅ '+(tdef?tdef[1]+(tdef[2]?'('+tdef[2]+')':''):useTab)+' 탭에 입력했어요. 값이 맞는지 확인해 주세요.\n'+lines.join('\n'));
     }catch(err){
       console.error(err);
       say('❌ 인식 중 오류: '+(err&&err.message?err.message:err));
     }finally{busy=false;}
   }
 
+  document.getElementById('pvimg').addEventListener('click',function(){
+    document.getElementById('lbimg').src=this.src;document.getElementById('lb').hidden=false;
+  });
+  document.getElementById('lb').addEventListener('click',function(){this.hidden=true;});
+  window.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').hidden=true;});
+  document.getElementById('pvx').addEventListener('click',function(){delete PV[curTop+':'+tab];showPv();});
   document.getElementById('ss-upload').addEventListener('change',function(e){
     var fl0=e.target.files&&e.target.files[0];
     if(fl0)processScreenshot(fl0);
@@ -376,6 +740,174 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
       if(items[i].type.indexOf('image/')===0){processScreenshot(items[i].getAsFile());break;}
     }
   });
+
+  /* ───────── 상단 탭: 노멀 구멍런 / 하드 쌍구멍 ─────────
+     두 탭은 같은 화면을 쓰되 카드 값과 전투 레벨을 따로 보관한다. 하드 쌍구멍에서는 안쪽 "노멀" 탭을 숨긴다. */
+  var LV=['ed','eo'];   // 적 레벨(숨김)만 탭별로 보관
+  var stores={
+    pre:{S:{normal:mk(3),hard:mk(4)},tab:'normal',lv:null},
+    main:{S:S,tab:'f1',lv:null},
+    hard:{S:{h1:mk(4),h2:mk(4),h3:mk(4),h4:mk(4)},tab:'h1',lv:null}
+  };
+  var TABDEFS={
+    pre:[['normal','노멀',''],['hard','하드','']],
+    main:[['f1','1층','노멀'],['f2','2층','노멀'],['f3','3층','노멀'],['f4','4층','노멀']],
+    hard:[['h1','1층','하드'],['h2','2층','하드'],['h3','3층','하드'],['h4','4층','하드']]
+  };
+  var curTop='main',topEl=document.getElementById('toptabs'),innerTabs=document.getElementById('tabs');
+  function renderTabs(k){
+    var defs=TABDEFS[k];
+    innerTabs.className='tabs'+((k==='main'||k==='hard')?' fl':'');
+    innerTabs.innerHTML=defs.map(function(d){
+      return '<div class="tw"><button data-t="'+d[0]+'"'+(d[0]===tab?' class="on"':'')+'>'+(d[2]?'<small'+(d[2]==='하드'?' class="hd"':'')+'>'+d[2]+'</small>':'')+d[1]+'</button><div class="ti" data-k="'+d[0]+'"></div></div>';
+    }).join('');
+    renderTabInfo();
+  }
+  /* ───────── 최소 스펙 데이터 ─────────
+     캐릭터(파우스트·뫼르소)마다 인격 카드를 트럼프 카드처럼 한 더미로 쌓는다.
+       · 맨 위 카드를 좌우로 드래그 → 한 장씩 뒤로 넘어간다.   · 아래로 드래그 → 구멍 에고(환상해석 단계)가 위에서 내려온다. 위로 드래그하면 다시 올라간다.
+     카드 이미지는 index.html 옆 Personality 폴더의 png를 상대경로(./Personality/이름.png)로 불러와서, 깃허브에서도 폴더에서 직접 열어도 똑같이 동작한다.
+     인격을 늘리려면 아래 STACKS의 cards에 파일 이름(확장자 제외)을 넣으면 된다. 예: faust:{name:'파우스트',cards:['LCB','W2']}
+     구멍 에고 이미지는 EGO_DIR 폴더(./Ego/)의 png를 쓰고, STACKS의 ego에 파일 이름을 적는다. 예: faust:{...,ego:'FaustEgo'}
+     아래로 드래그하면 그 이미지가 내려오고 오른쪽 아래에 환상해석 단계(IV)가 표시된다. */
+  var IMG_DIR='./Personality/';
+  var EGO_DIR='./Ego/';
+  // 구멍 에고 프레임: 이미지 위에 겹쳐 가장자리를 덮는 이중 원 (안쪽은 두꺼운 파란 선, 바깥은 얇은 선). 1단위 = 1px
+  var EGO_WREATH='<svg class="egw" viewBox="0 0 442.5 442.5" aria-hidden="true">'+
+    '<circle cx="221.25" cy="221.25" r="166" fill="none" stroke="#0a2a6b" stroke-width="13"/>'+
+    '<circle cx="221.25" cy="221.25" r="166" fill="none" stroke="#1d63e8" stroke-width="8"/>'+
+    '<circle cx="221.25" cy="221.25" r="163" fill="none" stroke="#5aa8ff" stroke-width="1.5" opacity=".8"/>'+
+    '<circle cx="221.25" cy="221.25" r="180" fill="none" stroke="#4da3ff" stroke-width="2"/></svg>';
+  var STACKS={
+      // stars: 등급(1~3성)별 카드 파일 이름. 등급에 따라 카드 프레임 색이 달라진다. cards는 카드 더미에 쌓는 순서.
+      faust: { name: '파우스트', cards: ['LCBF', 'W2F', 'SS4F', 'HSHMF', 'SRAF'], ego:'FaustEgo',
+               stars: {1:['LCBF'], 2:['W2F'], 3:['SS4F', 'HSHMF', 'SRAF']}},
+      meursault: { name: '뫼르소', cards: ['LCBM', 'W2M'], ego:'MeursaultEgo',
+               stars: {1:['LCBM'], 2:['W2M'], 3:[]}}
+  };
+  var SPEC_GROUPS={main:['faust'],hard:['faust','meursault']};
+  function egoUrl(f){return f?(/[\/.]/.test(f)?f:EGO_DIR+encodeURIComponent(f)+'.png'):'';}
+  function imgUrl(f){return f?(/[\/.]/.test(f)?f:IMG_DIR+encodeURIComponent(f)+'.png'):'';}
+  var SHADOW='drop-shadow(0 8px 12px rgba(0,0,0,.6))';
+  function egoHtml(d,n){
+    if(!d.ego)return '<div class="egph">'+n+' 구멍 에고 이미지 없음<br>STACKS의 ego에<br>파일 이름을 넣어 주세요</div>';
+    var u=esc(egoUrl(d.ego));
+    return '<img src="'+u+'" alt="'+n+' 구멍 에고" draggable="false" loading="lazy" referrerpolicy="no-referrer" data-u="'+u+'" onerror="var u=this.dataset.u;this.outerHTML=\'<div class=&quot;egph&quot;>구멍 에고 이미지를 찾을 수 없어요<br>\'+u+\'</div>\'">';
+  }
+  function starOf(d,f){var k;for(k=1;k<=3;k++)if(d.stars&&d.stars[k]&&d.stars[k].indexOf(f)>-1)return k;return 1;}
+  function stackHtml(id){
+    var d=STACKS[id],n=esc(d.name);
+    var cards=d.cards.length?d.cards.map(function(f){
+      return '<div class="pc" data-star="'+starOf(d,f)+'"><img src="'+esc(imgUrl(f))+'" alt="'+n+' 인격 '+esc(f)+'" draggable="false" loading="lazy" referrerpolicy="no-referrer" data-u="'+esc(imgUrl(f))+'" onerror="var c=this.parentNode,u=this.dataset.u;c.classList.add(\'empty\');c.innerHTML=\'이미지를 찾을 수 없어요<br>\'+u+\'<br>index.html 옆에 이 파일이 있어야 해요\'"></div>';
+    }).join(''):'<div class="pc empty">'+n+' 인격 이미지 없음<br>STACKS.'+id+'.cards에<br>파일 이름을 넣어 주세요</div>';
+    return '<div class="stk" data-s="'+id+'"><div class="deck">'+cards+
+      '<div class="stkcap"><span class="stklv">LV65</span><div>'+n+'<em class="stkn"></em></div></div><div class="ego" inert><div class="egd">'+egoHtml(d,n)+'</div>'+EGO_WREATH+'<div class="egv"><i>환상해석</i><b aria-label="환상해석 4단계">IV</b></div></div></div></div>';
+  }
+  function initStack(el){
+    var deck=el.querySelector('.deck'),cards=[].slice.call(deck.querySelectorAll('.pc')),n=cards.length,
+        ego=el.querySelector('.ego'),cnt=el.querySelector('.stkn'),cur=0,drag=null,egoOn=false;
+    function layout(){
+      cards.forEach(function(c,i){
+        var k=(i-cur+n)%n;
+        c.classList.remove('drag');
+        c.style.zIndex=10-k;
+        c.style.opacity=k>2?0:1;
+        c.style.filter=k===0?SHADOW:SHADOW+' brightness('+(0.8-k*0.12)+')';
+        c.style.transform=k===0?'none':'translate('+(k*23)+'px,'+(k*9.2)+'px) rotate('+(k*4)+'deg) scale('+(1-k*0.05)+')';
+      });
+      cnt.textContent=n>1?(cur+1)+' / '+n:'';
+    }
+    function setEgo(v){egoOn=v;ego.classList.toggle('on',v);ego.inert=!v;}
+    function step(d){cur=(cur+d+n)%n;}
+    deck.addEventListener('pointerdown',function(e){
+      if(e.target.closest('select,button,input,label'))return;
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      var rc=deck.getBoundingClientRect(),w=rc.width,h=rc.height;
+      // 드래그 범위: 인격 카드보다 50% 큰(가로·세로 1.5배) 보이지 않는 사각형. 포인터가 이 사각형 밖으로 나가도 가장자리에 걸려 더 못 간다.
+      drag={x:e.clientX,y:e.clientY,dx:0,dy:0,mode:'',c:cards[cur],w:w,
+            box:{l:rc.left-w*0.25,r:rc.right+w*0.25,t:rc.top-h*0.25,b:rc.bottom+h*0.25}};
+      try{deck.setPointerCapture(e.pointerId);}catch(_){}
+    });
+    deck.addEventListener('pointermove',function(e){
+      if(!drag)return;
+      var bx=drag.box,px=Math.max(bx.l,Math.min(bx.r,e.clientX)),py=Math.max(bx.t,Math.min(bx.b,e.clientY));
+      drag.dx=px-drag.x;drag.dy=py-drag.y;
+      if(!drag.mode){
+        if(Math.abs(drag.dx)<8&&Math.abs(drag.dy)<8)return;
+        drag.mode=Math.abs(drag.dx)>Math.abs(drag.dy)?'h':'v';
+        if(drag.mode==='h'&&!egoOn)drag.c.classList.add('drag');
+      }
+      if(drag.mode==='h'&&!egoOn){
+        var f=n>1?1:0.25;drag.c.style.transform='translateX('+drag.dx*f+'px) rotate('+(drag.dx*f/18)+'deg)';   // 카드가 1장뿐이면 살짝 끌렸다가 제자리로 돌아온다
+        if(n>1&&Math.abs(drag.dx)>=drag.w*0.6){   // 카드 폭의 60% 이상 움직이면 손을 떼지 않아도 자동으로 넘어간다
+          var dir=drag.dx<0?1:-1;drag=null;step(dir);layout();return;
+        }
+      }
+      if(drag.mode==='v'){   // 아래로 끄는 동안 구멍 에고가 손가락을 따라 내려오고(열려 있으면 위로 끄는 동안 올라간다)
+        var pr=Math.max(0,Math.min(1,(egoOn?-drag.dy:drag.dy)/70)),shown=egoOn?1-pr:pr;
+        ego.style.transition='none';
+        ego.style.transform='translateY('+(-190*(1-shown))+'%)';
+        ego.style.opacity=shown;
+      }
+    });
+    function end(){
+      if(!drag)return;
+      var d=drag;drag=null;
+      if(d.mode==='v'){   // 가로 드래그는 60% 미만에서 놓으면 제자리로 돌아온다(아래 layout)
+
+        ego.style.transition=ego.style.transform=ego.style.opacity='';
+        if(!egoOn&&d.dy>35)setEgo(true);
+        else if(egoOn&&d.dy<-35)setEgo(false);
+      }
+      layout();
+    }
+    deck.addEventListener('pointerup',end);
+    deck.addEventListener('pointercancel',end);
+    layout();
+  }
+  (function buildSpec(){
+    var host=document.getElementById('spec');
+    host.innerHTML=Object.keys(SPEC_GROUPS).map(function(k){
+      return '<div class="spg" data-g="'+k+'" hidden><div class="stks">'+SPEC_GROUPS[k].map(stackHtml).join('')+'</div></div>';
+    }).join('');
+    [].forEach.call(host.querySelectorAll('.stk'),initStack);
+  })();
+  function showSpec(k){
+    var host=document.getElementById('spec'),any=false;
+    [].forEach.call(host.querySelectorAll('.spg'),function(g){var on=g.dataset.g===k;g.hidden=!on;if(on)any=true;});
+    host.hidden=!any;
+  }
+  function topSwitch(k){
+    showSpec(k);
+    var cur=stores[curTop];
+    cur.lv=LV.map(function(id){return document.getElementById(id).value;});
+    cur.tab=tab;
+    curTop=k;
+    var nx=stores[k],lv=nx.lv||['65','65'];
+    S=nx.S;tab=nx.tab;
+    LV.forEach(function(id,i){document.getElementById(id).value=lv[i];});
+    applySpecLevel();
+    renderTabs(k);
+    statusEl.textContent='';outEl.innerHTML='';
+    build();
+  }
+  topEl.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||b.dataset.p===curTop)return;
+    [].forEach.call(topEl.children,function(x){x.classList.toggle('on',x===b);});
+    topSwitch(b.dataset.p);
+  });
+
+  /* 아군 레벨: 지금 탭의 첫 번째 수감자 인격 카드(파우스트)의 레벨을 아군 공격·방어 레벨로 쓴다. 비어 있으면 65. */
+  function applySpecLevel(){
+    var grp=document.querySelector('.spg:not([hidden])'),inp=grp&&grp.querySelector('.splv'),v=(inp&&inp.value)?inp.value:'65';
+    document.getElementById('a').value=v;document.getElementById('md').value=v;[].forEach.call(document.querySelectorAll('.stklv'),function(e){e.textContent='LV'+v;});
+  }
+  document.getElementById('spec').addEventListener('input',function(e){
+    var t=e.target;if(!t.classList.contains('splv'))return;
+    var grp=t.closest('.spg');
+    if(grp&&grp.querySelector('.splv')===t){applySpecLevel();compute();}
+  });
+  topSwitch('pre');   // 처음 열면 "제약 계산기" 탭으로 시작
 })();
 </script>
 </body>
