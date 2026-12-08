@@ -33,7 +33,7 @@ p.sub{margin:0;color:var(--mut);font-size:.9rem}
 .tabs button small.hd{color:var(--redhi)}
 .tabs.fl{gap:6px}
 .tabs.fl button{padding:7px 4px}
-.ctrl{display:flex;flex-wrap:wrap;gap:12px;padding:20px 14px 14px;margin-bottom:26px;overflow-x:clip}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;padding:20px 14px 14px;margin-bottom:26px}
 label{display:flex;flex-direction:column;font-size:.74rem;color:var(--mut);gap:3px;font-weight:600}
 input{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--bd);border-radius:3px;background:#0a0705;color:var(--fg);font-size:.95rem;box-shadow:inset 0 1px 3px rgba(0,0,0,.8)}
 input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
@@ -133,41 +133,33 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid #7a6040;box-shadow:0 0 30px rgba(0,0,0,.8)}
 .lb .lbx{position:absolute;top:10px;right:14px;color:var(--fg);font-size:.8rem;font-weight:700;background:#0c0806;border:1px solid var(--line);padding:3px 12px}
 .ti:empty{display:none}
-/* 최소 스펙 데이터: 인격 카드(이미지·이름·레벨)와 구멍 에고 카드(환상해석) */
-.spec{flex:1 0 100%;display:flex;justify-content:center;margin:-20px -14px -14px;padding:24px 14px 14px;overflow:clip;border-radius:6px} /* 패널 안쪽 가장자리까지만 보이게 잘라서, 구멍 에고가 칸 밖으로 나가면 안 보인다(라벨은 바깥이라 안 잘림) */
-.spg{width:100%;padding:35.5px 0 68.5px}
-/* 인격 카드 더미: 캐릭터마다 트럼프 카드처럼 쌓고, 좌우로 드래그하면 한 장씩 뒤로 넘기고, 아래로 드래그하면 구멍 에고가 내려온다 */
-.stks{display:flex;flex-wrap:wrap;justify-content:center;gap:175.8px 187.5px}
+/* 최소 스펙 데이터: 인격 카드(이미지·이름·레벨·동기화)와 구멍 에고 카드(동기화) */
+.spec{flex:1 0 100%;display:flex;justify-content:center;margin-top:4px}
+.spg{width:100%}
+/* 인격 카드 더미: 캐릭터마다 트럼프 카드처럼 쌓고, 좌우로 드래그하면 한 장씩 뒤로 넘기고, 위로 드래그하면 구멍 에고가 내려온다 */
+.stks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 44px}   /* 파우스트·뫼르소 더미 사이 간격: 카드와 카드 사이 실제 거리 68px → 78px(약 15%↑) */
 .stk{display:flex;flex-direction:column;align-items:center;gap:6px}
-.deck{position:relative;width:199.5px;height:285px;margin:6px 26px 4px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.deck{position:relative;width:210px;height:300px;margin:6px 26px 4px 0;touch-action:none;user-select:none;-webkit-user-select:none}
 .pc{position:absolute;inset:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s,filter .25s}
+.pc::after,.ego::after{content:'';position:absolute;inset:-7px;border:3px solid #2f7bff;border-radius:13px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px #0a0705,0 0 0 1px #0a0705,0 0 8px rgba(47,123,255,.55);
+  background:linear-gradient(#8fc0ff,#8fc0ff) top left/14px 2px no-repeat,linear-gradient(#8fc0ff,#8fc0ff) top left/2px 14px no-repeat,
+             linear-gradient(#8fc0ff,#8fc0ff) top right/14px 2px no-repeat,linear-gradient(#8fc0ff,#8fc0ff) top right/2px 14px no-repeat,
+             linear-gradient(#8fc0ff,#8fc0ff) bottom left/14px 2px no-repeat,linear-gradient(#8fc0ff,#8fc0ff) bottom left/2px 14px no-repeat,
+             linear-gradient(#8fc0ff,#8fc0ff) bottom right/14px 2px no-repeat,linear-gradient(#8fc0ff,#8fc0ff) bottom right/2px 14px no-repeat}   /* 파란 테두리: 바깥 선 + 모서리 장식 */
 .pc.drag{transition:none;cursor:grabbing}
-/* 인격 등급별 프레임 색: 1성 #C6893F, 2성 #9B111E, 3성 금색 그라데이션(#FFEC94→#956d13, +5% 하이라이트) */
-.pc{--pcc:#C6893F;--pch:#E3B77A}
-.pc[data-star="2"]{--pcc:#9B111E;--pch:#C4545E}
-.pc[data-star="3"]{--pcc:#CAAC54;--pch:#FFEC94}
-.pc{box-sizing:border-box;padding:5px;background:linear-gradient(180deg,#261a10,#17100a);border:1.5px solid var(--pcc);border-radius:8px}
-.pc::before{content:"";position:absolute;z-index:2;inset:14px;border:1px solid var(--pcc);border-radius:2px;pointer-events:none}
-.pc::after{content:"";position:absolute;z-index:2;inset:4px;border:6px solid var(--pcc);border-radius:5px;box-shadow:0 0 0 1px #0a0705,inset 0 0 0 1px var(--pch);pointer-events:none}
-.pc[data-star="3"]::after{border-color:transparent;box-shadow:none;background:linear-gradient(135deg,#FFEC94,#956d13) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude}
-.pc[data-star="3"]::before{background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,0) 60%)}
-.pc img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;border-radius:4px}
-.pc.empty{display:flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:.66rem;line-height:1.5;text-align:center;color:var(--mut);padding:0 12px}
-/* 구멍 에고: 이미지 폭 231px(기존 210px의 +10%)를 파란 프레임(안쪽 여백 5px + 테두리 2px)으로 둘러싸고, 인격 카드 더미 가운데에 맞춘다 */
-.ego{position:absolute;z-index:30;left:50%;top:-26px;width:337.5px;height:337.5px;margin-left:-168.75px;transform:translateY(-190%);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.65))}
-.ego .egd{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#12335c,#07131f 75%)}
-.ego .egd>img,.ego .egd>.egph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
-.ego .egw{position:absolute;z-index:2;left:-52.5px;top:-52.5px;width:442.5px;height:442.5px;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 6px rgba(40,120,255,.7))}
-@media(max-width:560px){.ego{zoom:.72}}
+.pc img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.pc.empty{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px dashed #5a4529;border-radius:10px;background:#0a0705;font-size:.66rem;line-height:1.5;text-align:center;color:var(--mut);padding:0 12px}
+.ego{position:absolute;z-index:30;left:-5%;right:-5%;top:-5%;transform:translateY(-130%);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.65))}
 .ego.on{transform:translateY(0);opacity:1;pointer-events:auto}
-.ego img{display:block;pointer-events:none;-webkit-user-drag:none}
-.ego .egph{box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 12px;border:1px dashed #8a2e25;border-radius:10px;background:linear-gradient(180deg,#3a1511,#1c0a08);font-size:.66rem;line-height:1.5;text-align:center;color:var(--mut)}
-.ego .egv{position:absolute;z-index:3;right:57px;bottom:45px;display:flex;align-items:baseline;gap:7px;padding:3px 12px;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000,0 2px 8px rgba(0,0,0,.9)}
-.ego .egv i{font-style:normal;font-size:.78rem;color:var(--fg)}
-.ego .egv b{font-size:1.88rem;font-weight:900;letter-spacing:.08em;line-height:1.2;color:var(--gold)}
-.stkcap{position:absolute;z-index:20;right:22px;bottom:22px;max-width:calc(100% - 44px);box-sizing:border-box;padding:2px 10px;text-align:right;white-space:nowrap;font-size:.92rem;font-weight:800;letter-spacing:.04em;color:var(--fg);text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000,0 2px 8px rgba(0,0,0,.9);pointer-events:none}
-.stkcap .stklv{display:block;margin-bottom:1px;font-size:1.15rem;font-weight:700;letter-spacing:.06em;color:var(--gold)}
-.stkcap em{font-style:normal;margin-left:6px;font-size:.79rem;font-weight:600;color:var(--mut)}
+.ego>img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.ego .egph{box-sizing:border-box;aspect-ratio:7/10;display:flex;align-items:center;justify-content:center;padding:0 12px;border:1px dashed #8a2e25;border-radius:10px;background:linear-gradient(180deg,#3a1511,#1c0a08);font-size:.66rem;line-height:1.5;text-align:center;color:var(--mut)}
+.ego .egv{position:absolute;right:8px;bottom:8px;display:flex;align-items:baseline;gap:6px;padding:2px 10px;border-radius:4px;background:linear-gradient(rgba(230,180,34,.05),rgba(230,180,34,.05)),rgba(10,7,5,.55)}
+.ego .egv i{font-style:normal;font-size:.62rem;color:var(--fg)}
+.ego .egv b{font-size:1.5rem;font-weight:900;letter-spacing:.08em;line-height:1.2;color:var(--gold);text-shadow:0 0 5px rgba(230,180,34,.5)}
+.stkcap{margin-right:26px;font-size:.82rem;font-weight:800;letter-spacing:.04em;color:var(--gold)}
+.stkcap em{font-style:normal;margin-left:6px;font-size:.7rem;font-weight:600;color:var(--mut)}
+.stkh{margin-right:26px;font-size:.64rem;color:var(--mut)}
 .hb{display:flex;align-items:center;gap:6px;margin-top:7px}
 .ti .hb:first-child{margin-top:0}
 /* 이름표: 하단 카드 프레임과 같은 이중 테두리 작은 사각형 */
@@ -525,9 +517,10 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
   build();
 
   /* ───────── 스샷 OCR (Tesseract.js) ─────────
-     기준 해상도 1920×1017 스샷에서 잰 좌표를 쓰고, 실제 이미지 높이에 맞춰 비율로 환산한다.
-     (가로는 화면 중앙 기준) 카드는 폭 370, 간격 약 26.7px로 가운데 정렬되어 있다고 가정. */
-  var REF_H=1017,REF_CX=960,CARD_W=370,CARD_GAP=26.7;
+     기준 해상도 1920×1017 스샷에서 잰 좌표를 쓴다. 게임 화면은 가로 폭(1920) 기준으로 확대되고 세로는 화면 가운데에 맞춰지므로,
+     배율은 이미지 가로(w/1920)로, 세로 좌표는 화면 세로 중앙(REF_H/2) 기준으로 환산한다. (1920×1017뿐 아니라 3120×1440 같은 가로로 긴 폰 스샷도 맞는다)
+     카드는 폭 370, 간격 약 26.7px로 가운데 정렬되어 있다고 가정. */
+  var REF_W=1920,REF_H=1017,REF_CX=960,CARD_W=370,CARD_GAP=26.7;
   var BADGE={x1:24,x2:74,y1:636,y2:672};   // "적 레벨 증가" 배지의 +숫자 (카드 왼쪽 기준 x)
   var BODY ={x1:20,x2:350,y1:688,y2:770};  // 추가되는 고난 설명 본문
   var NAME ={x1:160,x2:368,y1:640,y2:676};  // 제약 이름 (머리글 줄, 왼쪽 아이콘(카드 왼쪽 기준 ~150)을 피해 그 오른쪽부터)
@@ -555,7 +548,7 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
   }
 
   // 잘라서 확대 → 흑백 → 이진화(밝은 글씨를 검정, 배경을 흰색) → 흰 여백 추가
-  function prep(img,sx,sy,sw,sh,scale,pad,keepGray){
+  function prep(img,sx,sy,sw,sh,scale,pad,keepGray,thick){
     sx=Math.max(0,Math.round(sx));sy=Math.max(0,Math.round(sy));
     sw=Math.max(1,Math.min(Math.round(sw),img.width-sx));sh=Math.max(1,Math.min(Math.round(sh),img.height-sy));
     var iw=Math.round(sw*scale),ih=Math.round(sh*scale);
@@ -567,7 +560,15 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     var id=ctx.getImageData(pad,pad,iw,ih),d=id.data,n=iw*ih,gr=new Uint8Array(n),hist=new Array(256).fill(0),i;
     for(i=0;i<n;i++){var v=Math.round(0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2]);gr[i]=v;hist[v]++;}
     var t=keepGray?0:otsu(hist,n);
-    for(i=0;i<n;i++){var o=keepGray?255-gr[i]:(gr[i]>t?0:255);d[i*4]=d[i*4+1]=d[i*4+2]=o;d[i*4+3]=255;}
+    var ob=new Uint8Array(n);
+    for(i=0;i<n;i++)ob[i]=keepGray?255-gr[i]:(gr[i]>t?0:255);
+    if(thick&&!keepGray){   // 가는 획(예: 배지의 2)이 끊겨 읽히지 않을 때를 위해 글자를 1px 굵게 만든다
+      var tb=new Uint8Array(ob),x,y,j;
+      for(y=1;y<ih-1;y++)for(x=1;x<iw-1;x++){j=y*iw+x;
+        if(ob[j]===255&&(ob[j-1]===0||ob[j+1]===0||ob[j-iw]===0||ob[j+iw]===0||ob[j-iw-1]===0||ob[j-iw+1]===0||ob[j+iw-1]===0||ob[j+iw+1]===0))tb[j]=0;}
+      ob=tb;
+    }
+    for(i=0;i<n;i++){d[i*4]=d[i*4+1]=d[i*4+2]=ob[i];d[i*4+3]=255;}
     ctx.putImageData(id,pad,pad);
     return cv;
   }
@@ -583,12 +584,12 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     }
     return tot?hit/tot:0;
   }
-  function detectSel(img,lefts,s,X){
+  function detectSel(img,lefts,s,X,Y){
     var W=img.width,H=img.height,cv=document.createElement('canvas');cv.width=W;cv.height=H;
     var ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
     return lefts.map(function(L0){
-      var a=orangeScore(ctx,W,H,X(L0-8),X(L0+6),230*s,780*s);
-      var b=orangeScore(ctx,W,H,X(L0+CARD_W-6),X(L0+CARD_W+8),230*s,780*s);
+      var a=orangeScore(ctx,W,H,X(L0-8),X(L0+6),Y(230),Y(780));
+      var b=orangeScore(ctx,W,H,X(L0+CARD_W-6),X(L0+CARD_W+8),Y(230),Y(780));
       return Math.max(a,b);
     });
   }
@@ -620,6 +621,16 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     q.drawImage(cv,x0-6,sg.top-4,cw,ch,pad,pad,cw,ch);
     var r=await wk.rm.recognize(c2),t=r.data.text.replace(/[^IVX]/g,'');
     return /^(I{1,3}|IV|VI{0,3}|IX|X)$/.test(t)?t:'';
+  }
+
+  // "적 레벨 증가 +N" 배지: 폰트 때문에 한 번의 인식은 2 같은 숫자를 놓치므로, 배율·굵기를 바꿔 여러 번 읽고 같은 값이 2번 나오면 확정한다.
+  async function readBadge(img,sx,sy,sw,sh,k,wk){
+    var V=[[4,false],[3,false],[3,true],[4,true],[5,false]],votes={},best=0,cnt=0;
+    for(var i=0;i<V.length;i++){
+      var c=prep(img,sx,sy,sw,sh,V[i][0]*k,24,false,V[i][1]),r=await wk.num.recognize(c),v=parseBadge(r.data.text);
+      if(v>0&&v<=20){votes[v]=(votes[v]||0)+1;if(votes[v]>cnt){cnt=votes[v];best=v;}if(cnt>=2)break;}
+    }
+    return best;
   }
 
   async function getWorkers(){
@@ -669,6 +680,71 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     return w;
   }
 
+  /* ───────── 카드 자동 감지 ─────────
+     스샷의 해상도·비율·여백이 달라도 위치를 맞추기 위해, 카드마다 있는 붉은 테두리 상자 두 개를 찾아 기준으로 삼는다.
+       · "적 레벨 증가" 배지(정사각형에 가까운 붉은 테두리)   · "추가되는 고난" 라벨(가로로 긴 붉은 테두리)
+     두 상자의 크기와 서로의 위치 관계(기준 1920 화면 기준 DET)가 맞는 짝을 찾으면, 그 크기로 배율을, 위치로 카드 왼쪽 끝과 세로 기준선을 구한다.
+     배지 테두리가 끊겨 짝을 못 찾은 카드도 같은 배율·높이의 상자가 하나라도 있으면 카드로 센다. 아무것도 못 찾으면 null(→ 기존 고정 비율로 읽는다). */
+  var DET={pitch:396.7,bd:{dx:10.3,y:603,w:81.5,h:67},lb:{dx:202.3,y:598.5,w:153.5,h:31.5}};
+  function detectCards(img){
+    var F=4,w=img.width,h=img.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    var ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+    var d=ctx.getImageData(0,0,w,h).data,gw=Math.ceil(w/F),gh=Math.ceil(h/F),N=gw*gh;
+    var cnt=new Uint16Array(N),mnx=new Int32Array(N).fill(1e9),mxx=new Int32Array(N).fill(-1),mny=new Int32Array(N).fill(1e9),mxy=new Int32Array(N).fill(-1);
+    var x,y,i,c,r,g,b;
+    for(y=0;y<h;y++)for(x=0;x<w;x++){
+      i=(y*w+x)*4;r=d[i];g=d[i+1];b=d[i+2];
+      if(r>70&&r>2*g+12&&r>2*b+12&&r-g>40){   // 붉은 테두리 픽셀(축소·압축된 스샷에서 흐려진 선도 잡도록 느슨하게)
+        c=((y/F)|0)*gw+((x/F)|0);cnt[c]++;
+        if(x<mnx[c])mnx[c]=x;if(x>mxx[c])mxx[c]=x;if(y<mny[c])mny[c]=y;if(y>mxy[c])mxy[c]=y;
+      }
+    }
+    var seen=new Uint8Array(N),comps=[],st,cell,cx,cy,dx,dy,nx,ny,nc;
+    for(c=0;c<N;c++){
+      if(!cnt[c]||seen[c])continue;
+      st=[c];seen[c]=1;var x1=1e9,y1=1e9,x2=-1,y2=-1,px=0;
+      while(st.length){
+        cell=st.pop();px+=cnt[cell];
+        if(mnx[cell]<x1)x1=mnx[cell];if(mxx[cell]>x2)x2=mxx[cell];if(mny[cell]<y1)y1=mny[cell];if(mxy[cell]>y2)y2=mxy[cell];
+        cx=cell%gw;cy=(cell/gw)|0;
+        for(dy=-3;dy<=3;dy++){ny=cy+dy;if(ny<0||ny>=gh)continue;
+          for(dx=-3;dx<=3;dx++){nx=cx+dx;if(nx<0||nx>=gw)continue;nc=ny*gw+nx;if(cnt[nc]&&!seen[nc]){seen[nc]=1;st.push(nc);}}}
+      }
+      var cw=x2-x1+1,ch=y2-y1+1;
+      comps.push({x1:x1,y1:y1,x2:x2,y2:y2,w:cw,h:ch,fill:px/(cw*ch)});
+    }
+    var badges=comps.filter(function(q){var a=q.w/q.h;return a>1.0&&a<1.45&&q.fill<0.2&&q.w>w*0.02;});
+    var labels=comps.filter(function(q){var a=q.w/q.h;return a>3.8&&a<6.0&&q.fill<0.3&&q.w>w*0.04;});
+    var pairs=[];
+    labels.forEach(function(L){badges.forEach(function(B){
+      var sl=L.w/DET.lb.w,sb=B.w/DET.bd.w,sc=(sl+sb)/2;
+      if(Math.abs(sl-sb)/sc>0.08)return;
+      if(Math.abs(L.h/DET.lb.h-sc)/sc>0.15||Math.abs(B.h/DET.bd.h-sc)/sc>0.15)return;
+      if(Math.abs((L.x1-B.x1)-(DET.lb.dx-DET.bd.dx)*sc)>6*sc)return;
+      if(Math.abs((L.y1-B.y1)-(DET.lb.y-DET.bd.y)*sc)>5*sc)return;
+      pairs.push({B:B,L:L,s:sc});
+    });});
+    if(!pairs.length)return null;
+    function med(a){a=a.slice().sort(function(p,q){return p-q;});return a[a.length>>1];}
+    var m0=med(pairs.map(function(p){return p.s;}));
+    pairs=pairs.filter(function(p){return Math.abs(p.s-m0)/m0<0.1;}).sort(function(p,q){return p.B.x1-q.B.x1;});
+    var sc=m0;
+    if(pairs.length>=2){
+      var span=pairs[pairs.length-1].B.x1-pairs[0].B.x1,kk=Math.round(span/(DET.pitch*sc));
+      if(kk>=1)sc=span/(kk*DET.pitch);   // 카드 간격으로 배율을 더 정확하게 다듬는다
+    }
+    var yl=med(pairs.map(function(p){return p.L.y1;})),yb=med(pairs.map(function(p){return p.B.y1;}));
+    var anchors=[];
+    labels.forEach(function(L){if(Math.abs(L.w-DET.lb.w*sc)<0.1*DET.lb.w*sc&&Math.abs(L.y1-yl)<4*sc)anchors.push(L.x1-DET.lb.dx*sc);});
+    badges.forEach(function(B){if(Math.abs(B.w-DET.bd.w*sc)<0.1*DET.bd.w*sc&&Math.abs(B.y1-yb)<4*sc)anchors.push(B.x1-DET.bd.dx*sc);});
+    anchors.sort(function(p,q){return p-q;});
+    var groups=[];
+    anchors.forEach(function(a){var gl=groups[groups.length-1];if(gl&&Math.abs(a-gl[gl.length-1])<0.25*DET.pitch*sc)gl.push(a);else groups.push([a]);});
+    var lefts=groups.map(function(gp){return gp.reduce(function(p,q){return p+q;},0)/gp.length;});
+    lefts=lefts.filter(function(a){var kq=(a-lefts[0])/(DET.pitch*sc);return Math.abs(kq-Math.round(kq))<0.08;});   // 카드 간격 격자에 맞지 않는 것은 제외
+    return {s:sc,lefts:lefts,yb:yb};
+  }
+
   async function processScreenshot(file){
     if(busy)return;
     if(typeof Tesseract==='undefined'){say('❌ Tesseract.js를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.');return;}
@@ -682,19 +758,27 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
       showPv();
       say('⏳ 인식 엔진 준비 중... (처음엔 한국어 데이터를 받느라 몇 초 걸려요)');
       var wk=await getWorkers();
-      var w=img.width,h=img.height,s=h/REF_H,k=Math.max(1,1920/w);
-      function X(xr){return w/2+(xr-REF_CX)*s;}
-      var lefts=cardLefts(n),results=[];
+      var w=img.width,h=img.height,geo=detectCards(img),auto=!!geo;
+      if(!geo){   // 자동 감지 실패 → 가로 폭 기준 고정 비율(1920 화면 기준)로 계산
+        var s0=w/REF_W;
+        geo={s:s0,lefts:cardLefts(n).map(function(xr){return w/2+(xr-REF_CX)*s0;}),yb:h/2+(DET.bd.y-REF_H/2)*s0};
+      }
+      var s=geo.s,k=Math.max(1,1/s),nd=geo.lefts.length;
+      function Y(yr){return geo.yb+(yr-DET.bd.y)*s;}
+      var results=[];
       outEl.innerHTML='';
-      for(var i=0;i<n;i++){
-        say('⏳ 카드 '+(i+1)+'/'+n+' 분석 중...');
-        var L0=lefts[i];
-        var bc=prep(img,X(L0+BADGE.x1),BADGE.y1*s,(BADGE.x2-BADGE.x1)*s,(BADGE.y2-BADGE.y1)*s,4*k,24);
-        var tc=prep(img,X(L0+BODY.x1),BODY.y1*s,(BODY.x2-BODY.x1)*s,(BODY.y2-BODY.y1)*s,2*k,16);
-        var gc=prep(img,X(L0+BODY.x1),BODY.y1*s,(BODY.x2-BODY.x1)*s,(BODY.y2-BODY.y1)*s,3*k,16,true);
-        var nc=prep(img,X(L0+NAME.x1),NAME.y1*s,(NAME.x2-NAME.x1)*s,(NAME.y2-NAME.y1)*s,3*k,16);
+      var gi=document.createElement('div');gi.className='dbgc';
+      gi.textContent=(auto?'자동 감지: ':'⚠ 자동 감지 실패 → 기본 비율: ')+'카드 '+nd+'장, 배율 ×'+s.toFixed(3)+', 카드 왼쪽 x=['+geo.lefts.map(function(v){return Math.round(v);}).join(', ')+'], 기준 y='+Math.round(geo.yb);
+      outEl.appendChild(gi);
+      for(var i=0;i<nd;i++){
+        say('⏳ 카드 '+(i+1)+'/'+nd+' 분석 중...');
+        var L0=geo.lefts[i];
+        var bc=prep(img,L0+BADGE.x1*s,Y(BADGE.y1),(BADGE.x2-BADGE.x1)*s,(BADGE.y2-BADGE.y1)*s,4*k,24);
+        var tc=prep(img,L0+BODY.x1*s,Y(BODY.y1),(BODY.x2-BODY.x1)*s,(BODY.y2-BODY.y1)*s,2*k,16);
+        var gc=prep(img,L0+BODY.x1*s,Y(BODY.y1),(BODY.x2-BODY.x1)*s,(BODY.y2-BODY.y1)*s,3*k,16,true);
+        var nc=prep(img,L0+NAME.x1*s,Y(NAME.y1),(NAME.x2-NAME.x1)*s,(NAME.y2-NAME.y1)*s,3*k,16);
         var rb=await wk.num.recognize(bc),rt=await wk.body.recognize(tc),rg=await wk.pct.recognize(gc),rn=await wk.nm.recognize(nc);
-        var p=applyPct(parseBody(rt.data.text),rt.data.text,rg.data.text);p.L=parseBadge(rb.data.text);
+        var p=applyPct(parseBody(rt.data.text),rt.data.text,rg.data.text);p.L=await readBadge(img,L0+BADGE.x1*s,Y(BADGE.y1),(BADGE.x2-BADGE.x1)*s,(BADGE.y2-BADGE.y1)*s,k,wk)||parseBadge(rb.data.text);
         var sp=splitName(rn.data.text),numer='';
         if(sp.base)numer=await readNumeral(nc,!!sp.tail,wk);
         p.n=sp.base?sp.base+(numer?' '+numer:''):'';
@@ -702,12 +786,12 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
         var dv=document.createElement('div');dv.className='dbgc';
         var ttl=document.createElement('div');ttl.textContent='카드 '+(i+1);
         var pre=document.createElement('pre');
-        pre.textContent='이름: '+JSON.stringify(rn.data.text.trim())+' → '+JSON.stringify(p.n)+'\n배지: '+JSON.stringify(rb.data.text.trim())+'\n본문: '+JSON.stringify(rt.data.text.trim())+'\n숫자·%: '+JSON.stringify(rg.data.text.trim());
+        pre.textContent='이름: '+JSON.stringify(rn.data.text.trim())+' → '+JSON.stringify(p.n)+'\n배지: '+JSON.stringify(rb.data.text.trim())+' → '+p.L+'\n본문: '+JSON.stringify(rt.data.text.trim())+'\n숫자·%: '+JSON.stringify(rg.data.text.trim());
         dv.appendChild(ttl);dv.appendChild(nc);dv.appendChild(bc);dv.appendChild(tc);dv.appendChild(gc);dv.appendChild(pre);outEl.appendChild(dv);
       }
       // 계산기 카드에 반영
       results.forEach(function(r,i){
-        var cd=S[useTab][i];if(r.n)cd.n=r.n;cd.L=r.L;cd.Ak=r.Ak;cd.Df=r.Df;cd.hp=r.hp;cd.tk=r.tk;cd.dm=r.dm;cd.sel=false;
+        var cd=S[useTab][i];if(!cd)return;if(r.n)cd.n=r.n;cd.L=r.L;cd.Ak=r.Ak;cd.Df=r.Df;cd.hp=r.hp;cd.tk=r.tk;cd.dm=r.dm;cd.sel=false;
       });
       build();
       compute();
@@ -716,7 +800,8 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
         return '카드 '+(i+1)+(r.n?' ['+r.n+']':'')+': 적 레벨 +'+r.L+', 공격 +'+r.Ak+', 방어 +'+r.Df+', 체력 +'+r.hp+'%'+(r.tk?', 받는 피해 '+(r.tk>0?'−':'+')+Math.abs(r.tk)+'%':'')+(r.dm?', 가하는 피해 '+(r.dm>0?'+':'−')+Math.abs(r.dm)+'%':'')+(w2.length?'  ⚠ '+w2.join(', '):'');
       });
       var tdef=TABDEFS[curTop].filter(function(d){return d[0]===useTab;})[0];
-      say('✅ '+(tdef?tdef[1]+(tdef[2]?'('+tdef[2]+')':''):useTab)+' 탭에 입력했어요. 값이 맞는지 확인해 주세요.\n'+lines.join('\n'));
+      var cntMsg=nd===S[useTab].length?'':'\n⚠ 스샷에서 카드 '+nd+'장을 찾았는데 이 탭은 '+S[useTab].length+'장이에요.'+(nd>S[useTab].length?' 앞의 '+S[useTab].length+'장만 입력했어요.':' 나머지 카드는 그대로예요.');
+      say('✅ '+(tdef?tdef[1]+(tdef[2]?'('+tdef[2]+')':''):useTab)+' 탭에 입력했어요. 값이 맞는지 확인해 주세요.'+(auto?'\n(자동 감지: 카드 '+nd+'장, 배율 ×'+s.toFixed(2)+')':'\n(자동 감지 실패 → 기본 비율로 읽었어요)')+cntMsg+'\n'+lines.join('\n'));
     }catch(err){
       console.error(err);
       say('❌ 인식 중 오류: '+(err&&err.message?err.message:err));
@@ -765,25 +850,16 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
   }
   /* ───────── 최소 스펙 데이터 ─────────
      캐릭터(파우스트·뫼르소)마다 인격 카드를 트럼프 카드처럼 한 더미로 쌓는다.
-       · 맨 위 카드를 좌우로 드래그 → 한 장씩 뒤로 넘어간다.   · 아래로 드래그 → 구멍 에고(환상해석 단계)가 위에서 내려온다. 위로 드래그하면 다시 올라간다.
+       · 맨 위 카드를 좌우로 드래그 → 한 장씩 뒤로 넘어간다.   · 위로 드래그 → 구멍 에고(동기화 단계)가 위에서 내려온다. 아래로 드래그하면 다시 올라간다.
      카드 이미지는 index.html 옆 Personality 폴더의 png를 상대경로(./Personality/이름.png)로 불러와서, 깃허브에서도 폴더에서 직접 열어도 똑같이 동작한다.
      인격을 늘리려면 아래 STACKS의 cards에 파일 이름(확장자 제외)을 넣으면 된다. 예: faust:{name:'파우스트',cards:['LCB','W2']}
      구멍 에고 이미지는 EGO_DIR 폴더(./Ego/)의 png를 쓰고, STACKS의 ego에 파일 이름을 적는다. 예: faust:{...,ego:'FaustEgo'}
-     아래로 드래그하면 그 이미지가 내려오고 오른쪽 아래에 환상해석 단계(IV)가 표시된다. */
+     위로 드래그하면 그 이미지가 내려오고 오른쪽 아래에 동기화 단계(IV)가 표시된다. */
   var IMG_DIR='./Personality/';
   var EGO_DIR='./Ego/';
-  // 구멍 에고 프레임: 이미지 위에 겹쳐 가장자리를 덮는 이중 원 (안쪽은 두꺼운 파란 선, 바깥은 얇은 선). 1단위 = 1px
-  var EGO_WREATH='<svg class="egw" viewBox="0 0 442.5 442.5" aria-hidden="true">'+
-    '<circle cx="221.25" cy="221.25" r="166" fill="none" stroke="#0a2a6b" stroke-width="13"/>'+
-    '<circle cx="221.25" cy="221.25" r="166" fill="none" stroke="#1d63e8" stroke-width="8"/>'+
-    '<circle cx="221.25" cy="221.25" r="163" fill="none" stroke="#5aa8ff" stroke-width="1.5" opacity=".8"/>'+
-    '<circle cx="221.25" cy="221.25" r="180" fill="none" stroke="#4da3ff" stroke-width="2"/></svg>';
   var STACKS={
-      // stars: 등급(1~3성)별 카드 파일 이름. 등급에 따라 카드 프레임 색이 달라진다. cards는 카드 더미에 쌓는 순서.
-      faust: { name: '파우스트', cards: ['LCBF', 'W2F', 'SS4F', 'HSHMF', 'SRAF'], ego:'FaustEgo',
-               stars: {1:['LCBF'], 2:['W2F'], 3:['SS4F', 'HSHMF', 'SRAF']}},
-      meursault: { name: '뫼르소', cards: ['LCBM', 'W2M'], ego:'MeursaultEgo',
-               stars: {1:['LCBM'], 2:['W2M'], 3:[]}}
+    faust:{name:'파우스트',cards:['LCB'],ego:''},
+    meursault:{name:'뫼르소',cards:[],ego:''}
   };
   var SPEC_GROUPS={main:['faust'],hard:['faust','meursault']};
   function egoUrl(f){return f?(/[\/.]/.test(f)?f:EGO_DIR+encodeURIComponent(f)+'.png'):'';}
@@ -794,14 +870,14 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     var u=esc(egoUrl(d.ego));
     return '<img src="'+u+'" alt="'+n+' 구멍 에고" draggable="false" loading="lazy" referrerpolicy="no-referrer" data-u="'+u+'" onerror="var u=this.dataset.u;this.outerHTML=\'<div class=&quot;egph&quot;>구멍 에고 이미지를 찾을 수 없어요<br>\'+u+\'</div>\'">';
   }
-  function starOf(d,f){var k;for(k=1;k<=3;k++)if(d.stars&&d.stars[k]&&d.stars[k].indexOf(f)>-1)return k;return 1;}
   function stackHtml(id){
     var d=STACKS[id],n=esc(d.name);
     var cards=d.cards.length?d.cards.map(function(f){
-      return '<div class="pc" data-star="'+starOf(d,f)+'"><img src="'+esc(imgUrl(f))+'" alt="'+n+' 인격 '+esc(f)+'" draggable="false" loading="lazy" referrerpolicy="no-referrer" data-u="'+esc(imgUrl(f))+'" onerror="var c=this.parentNode,u=this.dataset.u;c.classList.add(\'empty\');c.innerHTML=\'이미지를 찾을 수 없어요<br>\'+u+\'<br>index.html 옆에 이 파일이 있어야 해요\'"></div>';
+      return '<div class="pc"><img src="'+esc(imgUrl(f))+'" alt="'+n+' 인격 '+esc(f)+'" draggable="false" loading="lazy" referrerpolicy="no-referrer" data-u="'+esc(imgUrl(f))+'" onerror="var c=this.parentNode,u=this.dataset.u;c.classList.add(\'empty\');c.innerHTML=\'이미지를 찾을 수 없어요<br>\'+u+\'<br>index.html 옆에 이 파일이 있어야 해요\'"></div>';
     }).join(''):'<div class="pc empty">'+n+' 인격 이미지 없음<br>STACKS.'+id+'.cards에<br>파일 이름을 넣어 주세요</div>';
     return '<div class="stk" data-s="'+id+'"><div class="deck">'+cards+
-      '<div class="stkcap"><span class="stklv">LV65</span><div>'+n+'<em class="stkn"></em></div></div><div class="ego" inert><div class="egd">'+egoHtml(d,n)+'</div>'+EGO_WREATH+'<div class="egv"><i>환상해석</i><b aria-label="환상해석 4단계">IV</b></div></div></div></div>';
+      '<div class="ego" inert>'+egoHtml(d,n)+'<div class="egv"><i>동기화</i><b aria-label="동기화 4단계">IV</b></div></div></div>'+
+      '<div class="stkcap">'+n+'<em class="stkn"></em></div><div class="stkh">'+(d.cards.length>1?'← → 넘기기 · ↑ 구멍 에고':'인격 카드가 '+d.cards.length+'장이라 넘길 수 없어요 · ↑ 구멍 에고')+'</div></div>';
   }
   function initStack(el){
     var deck=el.querySelector('.deck'),cards=[].slice.call(deck.querySelectorAll('.pc')),n=cards.length,
@@ -813,7 +889,7 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
         c.style.zIndex=10-k;
         c.style.opacity=k>2?0:1;
         c.style.filter=k===0?SHADOW:SHADOW+' brightness('+(0.8-k*0.12)+')';
-        c.style.transform=k===0?'none':'translate('+(k*23)+'px,'+(k*9.2)+'px) rotate('+(k*4)+'deg) scale('+(1-k*0.05)+')';
+        c.style.transform=k===0?'none':'translate('+(k*20)+'px,'+(k*8)+'px) rotate('+(k*4)+'deg) scale('+(1-k*0.05)+')';
       });
       cnt.textContent=n>1?(cur+1)+' / '+n:'';
     }
@@ -822,42 +898,33 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
     deck.addEventListener('pointerdown',function(e){
       if(e.target.closest('select,button,input,label'))return;
       if(e.pointerType==='mouse'&&e.button!==0)return;
-      var rc=deck.getBoundingClientRect(),w=rc.width,h=rc.height;
-      // 드래그 범위: 인격 카드보다 50% 큰(가로·세로 1.5배) 보이지 않는 사각형. 포인터가 이 사각형 밖으로 나가도 가장자리에 걸려 더 못 간다.
-      drag={x:e.clientX,y:e.clientY,dx:0,dy:0,mode:'',c:cards[cur],w:w,
-            box:{l:rc.left-w*0.25,r:rc.right+w*0.25,t:rc.top-h*0.25,b:rc.bottom+h*0.25}};
+      drag={x:e.clientX,y:e.clientY,dx:0,dy:0,mode:'',c:cards[cur]};
       try{deck.setPointerCapture(e.pointerId);}catch(_){}
     });
     deck.addEventListener('pointermove',function(e){
       if(!drag)return;
-      var bx=drag.box,px=Math.max(bx.l,Math.min(bx.r,e.clientX)),py=Math.max(bx.t,Math.min(bx.b,e.clientY));
-      drag.dx=px-drag.x;drag.dy=py-drag.y;
+      drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;
       if(!drag.mode){
         if(Math.abs(drag.dx)<8&&Math.abs(drag.dy)<8)return;
         drag.mode=Math.abs(drag.dx)>Math.abs(drag.dy)?'h':'v';
         if(drag.mode==='h'&&!egoOn)drag.c.classList.add('drag');
       }
-      if(drag.mode==='h'&&!egoOn){
-        var f=n>1?1:0.25;drag.c.style.transform='translateX('+drag.dx*f+'px) rotate('+(drag.dx*f/18)+'deg)';   // 카드가 1장뿐이면 살짝 끌렸다가 제자리로 돌아온다
-        if(n>1&&Math.abs(drag.dx)>=drag.w*0.6){   // 카드 폭의 60% 이상 움직이면 손을 떼지 않아도 자동으로 넘어간다
-          var dir=drag.dx<0?1:-1;drag=null;step(dir);layout();return;
-        }
-      }
-      if(drag.mode==='v'){   // 아래로 끄는 동안 구멍 에고가 손가락을 따라 내려오고(열려 있으면 위로 끄는 동안 올라간다)
-        var pr=Math.max(0,Math.min(1,(egoOn?-drag.dy:drag.dy)/70)),shown=egoOn?1-pr:pr;
+      if(drag.mode==='h'&&!egoOn){var f=n>1?1:0.25;drag.c.style.transform='translateX('+drag.dx*f+'px) rotate('+(drag.dx*f/18)+'deg)';}   // 카드가 1장뿐이면 살짝 끌렸다가 제자리로 돌아온다
+      if(drag.mode==='v'){   // 위로 끄는 동안 구멍 에고가 손가락을 따라 내려오고(열려 있으면 아래로 끄는 동안 올라간다)
+        var pr=Math.max(0,Math.min(1,(egoOn?drag.dy:-drag.dy)/70)),shown=egoOn?1-pr:pr;
         ego.style.transition='none';
-        ego.style.transform='translateY('+(-190*(1-shown))+'%)';
+        ego.style.transform='translateY('+(-130*(1-shown))+'%)';
         ego.style.opacity=shown;
       }
     });
     function end(){
       if(!drag)return;
       var d=drag;drag=null;
-      if(d.mode==='v'){   // 가로 드래그는 60% 미만에서 놓으면 제자리로 돌아온다(아래 layout)
-
+      if(d.mode==='h'&&!egoOn&&n>1&&Math.abs(d.dx)>60)step(d.dx<0?1:-1);
+      else if(d.mode==='v'){
         ego.style.transition=ego.style.transform=ego.style.opacity='';
-        if(!egoOn&&d.dy>35)setEgo(true);
-        else if(egoOn&&d.dy<-35)setEgo(false);
+        if(!egoOn&&d.dy<-35)setEgo(true);
+        else if(egoOn&&d.dy>35)setEgo(false);
       }
       layout();
     }
@@ -900,7 +967,7 @@ input[type=file]::file-selector-button{margin-right:10px;padding:6px 12px;border
   /* 아군 레벨: 지금 탭의 첫 번째 수감자 인격 카드(파우스트)의 레벨을 아군 공격·방어 레벨로 쓴다. 비어 있으면 65. */
   function applySpecLevel(){
     var grp=document.querySelector('.spg:not([hidden])'),inp=grp&&grp.querySelector('.splv'),v=(inp&&inp.value)?inp.value:'65';
-    document.getElementById('a').value=v;document.getElementById('md').value=v;[].forEach.call(document.querySelectorAll('.stklv'),function(e){e.textContent='LV'+v;});
+    document.getElementById('a').value=v;document.getElementById('md').value=v;
   }
   document.getElementById('spec').addEventListener('input',function(e){
     var t=e.target;if(!t.classList.contains('splv'))return;
